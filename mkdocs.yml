@@ -99,6 +99,7 @@ nav:
           #- Balance: configure/scheduling/balance.md
           - Mid-Roll Breaks: configure/scheduling/mid-roll-breaks.md
           - Premieres and Rerun Weighting: configure/scheduling/premieres-and-rerun-weighting.md
+          - Seasonal Programming and Events: configure/scheduling/seasonal-programming-and-events.md
           - Replicate: configure/scheduling/replicate.md
           - Consolidate: configure/scheduling/consolidate.md
       - Clients:
