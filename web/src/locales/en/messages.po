@@ -157,6 +157,12 @@ msgstr "{0} ch"
 msgid "{0} channel(s)"
 msgstr "{0} channel(s)"
 
+#. placeholder {0}: source.channelCount
+#. placeholder {1}: dayjs(source.lastRefreshedAt).fromNow()
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "{0} channels · refreshed {1}"
+msgstr "{0} channels · refreshed {1}"
+
 #: src/components/profiles/StreamSelectionProfilesTable.tsx
 #~ msgid "{0} custom show(s)"
 #~ msgstr "{0} custom show(s)"
@@ -170,6 +176,16 @@ msgstr "{0} filler list(s)"
 #: src/components/programs/ProgramDetailsDialog.tsx
 msgid "{0} Info"
 msgstr "{0} Info"
+
+#. placeholder {0}: channel.airingCount
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "{0} listings"
+msgstr "{0} listings"
+
+#. placeholder {0}: preview.unmatchedCount
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "{0} listings not in library"
+msgstr "{0} listings not in library"
 
 #. placeholder {0}: warning.programs.length
 #. placeholder {1}: slot.programCount
@@ -204,6 +220,21 @@ msgstr "{0} playlist(s)"
 #: src/components/programs/MediaDetailCard.tsx
 msgid "{0} Poster"
 msgstr "{0} Poster"
+
+#. placeholder {0}: preview.titles.length
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "{0} titles"
+msgstr "{0} titles"
+
+#. placeholder {0}: preview.slots.length
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "{0} weekly slots"
+msgstr "{0} weekly slots"
+
+#. placeholder {0}: Math.round(title.resolved.confidence * 100)
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "{0}% match"
+msgstr "{0}% match"
 
 #: src/components/programming_controls/AddRerunBlockModal.tsx
 msgid "{block} Hours"
@@ -414,17 +445,37 @@ msgstr "<0>You can edit this location in your settings.json within your Tunarr d
 msgid "0 mins"
 msgstr "0 mins"
 
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "1. Guide source"
+msgstr "1. Guide source"
+
 #: src/components/settings/general/WebSettings.tsx
 msgid "12-hour"
 msgstr "12-hour"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "2. Channel"
+msgstr "2. Channel"
 
 #: src/components/settings/general/WebSettings.tsx
 msgid "24-hour"
 msgstr "24-hour"
 
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "3. Review and create"
+msgstr "3. Review and create"
+
 #: src/components/fillers/FillerListsView.tsx
 msgid "A filler list holds videos that play during flex time, the parts of a channel with no program scheduled."
 msgstr "A filler list holds videos that play during flex time, the parts of a channel with no program scheduled."
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "a guide source"
+msgstr "a guide source"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "A listings file your provider, an EPG grabber (for example Schedules Direct through tv_grab_zz_sdjson) or iptv-org/epg publishes. Plain or gzipped."
+msgstr "A listings file your provider, an EPG grabber (for example Schedules Direct through tv_grab_zz_sdjson) or iptv-org/epg publishes. Plain or gzipped."
 
 #: src/components/custom-shows/CustomShowsView.tsx
 msgid "A playlist is an ordered list of videos that channels schedule as if they were episodes of one TV show."
@@ -503,6 +554,18 @@ msgstr "Add a Filler List"
 #: src/components/search/SearchFilterBuilder.tsx
 msgid "Add a filter expression to fine-tune results of the search"
 msgstr "Add a filter expression to fine-tune results of the search"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Add a guide source"
+msgstr "Add a guide source"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Add a Plex media source first"
+msgstr "Add a Plex media source first"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Add a source to begin"
+msgstr "Add a source to begin"
 
 #: src/components/channel_config/AddSelectedMediaButton.tsx
 #~ msgid "Add All"
@@ -601,6 +664,11 @@ msgstr "Add Show"
 msgid "Add Slot"
 msgstr "Add Slot"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Add source"
+msgstr "Add source"
+
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Add these links to an IPTV client. Jellyfin and Emby can use Tunarr as either an M3U source or an HDHomeRun tuner. Plex can add Tunarr as an HDHomeRun tuner."
 msgstr "Add these links to an IPTV client. Jellyfin and Emby can use Tunarr as either an M3U source or an HDHomeRun tuner. Plex can add Tunarr as an HDHomeRun tuner."
@@ -683,6 +751,14 @@ msgstr "After Every"
 #: src/components/programming_controls/AddBreaksModal.tsx
 msgid "after every program"
 msgstr "after every program"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Air the listed episode when I have it"
+msgstr "Air the listed episode when I have it"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Airings"
+msgstr "Airings"
 
 #: src/components/programs/Albums.tsx
 msgid "Albums"
@@ -783,6 +859,10 @@ msgstr "Amount"
 #: src/components/guide/TvGuide.tsx
 msgid "An error occurred: {0}"
 msgstr "An error occurred: {0}"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "An uploaded file changes only when you upload it again"
+msgstr "An uploaded file changes only when you upload it again"
 
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
 #: src/components/ui/table/filters/BooleanFilter.tsx
@@ -978,6 +1058,15 @@ msgstr "Auto-Update Guide"
 msgid "Automatic"
 msgstr "Automatic"
 
+#. placeholder {0}: original.autoMatch.label
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Automatic: {0}"
+msgstr "Automatic: {0}"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Automatic: fallback"
+msgstr "Automatic: fallback"
+
 #. placeholder {0}: betterHumanize(dayjs.duration(averageLengthMs))
 #: src/components/slot_scheduler/SlotProgrammingTooLongWarningDetails.tsx
 msgid "Average program length: {0}"
@@ -1143,6 +1232,8 @@ msgstr "Calculating Slots..."
 #: src/components/DeleteConfirmationDialog.tsx
 #: src/components/fillers/AssignFillerToChannelsDialog.tsx
 #: src/components/fillers/FillerListsView.tsx
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+#: src/components/guide-mirror/GuideSourceDialog.tsx
 #: src/components/programming_controls/AddBlockShuffleModal.tsx
 #: src/components/programming_controls/AddBreaksModal.tsx
 #: src/components/programming_controls/AddFlexModal.tsx
@@ -1206,6 +1297,10 @@ msgstr "CEL Expression"
 msgid "CEL expression. Use \"true\" to always match."
 msgstr "CEL expression. Use \"true\" to always match."
 
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Change"
+msgstr "Change"
+
 #: src/components/settings/general/GeneralSettingsForm.tsx
 msgid "Change the verbosity of specific categories of logs. Useful if debugging a specific feature."
 msgstr "Change the verbosity of specific categories of logs. Useful if debugging a specific feature."
@@ -1213,6 +1308,7 @@ msgstr "Change the verbosity of specific categories of logs. Useful if debugging
 #: src/components/programming_controls/AddRedirectModal.tsx
 #: src/components/programming_controls/AddRedirectModal.tsx
 #: src/components/shell/CommandPaletteContainer.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 #: src/pages/system/TroubleshootPage.tsx
 #: src/pages/system/TroubleshootPage.tsx
 #: src/pages/system/TroubleshootPage.tsx
@@ -1247,6 +1343,7 @@ msgid "Channel group is required"
 msgstr "Channel group is required"
 
 #: src/components/blueprints/BlueprintCreateDialog.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 msgid "Channel name"
 msgstr "Channel name"
 
@@ -1260,6 +1357,7 @@ msgid "Channel name is required"
 msgstr "Channel name is required"
 
 #: src/components/blueprints/BlueprintCreateDialog.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 msgid "Channel number"
 msgstr "Channel number"
 
@@ -1291,6 +1389,7 @@ msgstr "Channel Transcode Config"
 #: src/components/shell/useShellNav.tsx
 #: src/hooks/useRouteName.ts
 #: src/pages/channels/BlueprintsPage.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 #: src/pages/system/TroubleshootPage.tsx
 msgid "Channels"
 msgstr "Channels"
@@ -1319,6 +1418,10 @@ msgstr "Check"
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Check FFmpeg"
 msgstr "Check FFmpeg"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Choose file"
+msgstr "Choose file"
 
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
 msgid "Choose the transcode configuration to use for this channel. Configure transcode configurations on the <0>FFmpeg settings page</0>."
@@ -1529,6 +1632,10 @@ msgstr "Copied channel \"{channelName}\" m3u link to clipboard"
 msgid "Copied Channel ID!"
 msgstr "Copied Channel ID!"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Copied from another day to fill a gap in the guide"
+msgstr "Copied from another day to fill a gap in the guide"
+
 #: src/components/shell/HelpMenuContainer.tsx
 msgid "Copied M3U URL to clipboard"
 msgstr "Copied M3U URL to clipboard"
@@ -1541,11 +1648,23 @@ msgstr "Copied to clipboard!"
 msgid "Copied XMLTV URL to clipboard"
 msgstr "Copied XMLTV URL to clipboard"
 
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Copies a cable channel"
+msgstr "Copies a cable channel"
+
 #: src/pages/system/SystemDebugPage.tsx
 #: src/pages/system/SystemDebugPage.tsx
 #: src/pages/system/SystemDebugPage.tsx
 msgid "Copy"
 msgstr "Copy"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Copy a cable channel"
+msgstr "Copy a cable channel"
+
+#: src/components/channels/ChannelsView.tsx
+msgid "Copy a Cable Channel"
+msgstr "Copy a Cable Channel"
 
 #: src/components/channels/ChannelOptionsMenu.tsx
 msgid "Copy Channel ID"
@@ -1600,6 +1719,10 @@ msgstr "Counted from the start of each program. If a stream starts partway throu
 #~ msgid "Counted from the start of each program. Set to 0 for no limit."
 #~ msgstr "Counted from the start of each program. Set to 0 for no limit."
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Country"
+msgstr "Country"
+
 #: src/components/smart_collections/SmartCollectionsView.tsx
 msgid "Create"
 msgstr "Create"
@@ -1630,6 +1753,10 @@ msgstr "Create a new profile"
 msgid "Create a Playlist"
 msgstr "Create a Playlist"
 
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Create channel"
+msgstr "Create channel"
+
 #: src/components/blueprints/BlueprintCreateDialog.tsx
 msgid "Create Channel"
 msgstr "Create Channel"
@@ -1645,6 +1772,14 @@ msgstr "Create Rerun Block"
 #: src/components/smart_collections/CreateSmartCollectionDialog.tsx
 msgid "Creates a new collection"
 msgstr "Creates a new collection"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Creating…"
+msgstr "Creating…"
+
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "Current choice"
+msgstr "Current choice"
 
 #: src/components/guide/TvGuide.tsx
 msgid "Custom Program"
@@ -1678,6 +1813,10 @@ msgstr "Custom Program"
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
 #~ msgid "Custom Show: {0}"
 #~ msgstr "Custom Show: {0}"
+
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "Custom shows"
+msgstr "Custom shows"
 
 #: src/components/channel_config/ProgrammingSelector.tsx
 #: src/components/profiles/StreamSelectionProfilesTable.tsx
@@ -2129,6 +2268,10 @@ msgstr "Edit Flex Time"
 msgid "Edit Libraries"
 msgstr "Edit Libraries"
 
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Edit matches"
+msgstr "Edit matches"
+
 #: src/pages/settings/MediaSourceSettingsPage.tsx
 #: src/pages/settings/MediaSourceSettingsPage.tsx
 msgid "Edit Media Source"
@@ -2183,6 +2326,10 @@ msgstr "Emby"
 #: src/hooks/useEmptyTrash.ts
 msgid "Emptied trash. Removed {0} item(s)."
 msgstr "Emptied trash. Removed {0} item(s)."
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Empty takes the next free number"
+msgstr "Empty takes the next free number"
 
 #: src/pages/library/TrashPage.tsx
 msgid "Empty Trash"
@@ -2454,6 +2601,11 @@ msgstr "Exclude Seasons"
 msgid "Existing query: {filterString}"
 msgstr "Existing query: {filterString}"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Experimental"
+msgstr "Experimental"
+
 #: src/pages/settings/FeaturesSettingsPage.tsx
 msgid "Experimental Features"
 msgstr "Experimental Features"
@@ -2649,6 +2801,10 @@ msgstr "File a Bug Report"
 msgid "Fill with Flex"
 msgstr "Fill with Flex"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "filled"
+msgstr "filled"
+
 #: src/components/slot_scheduler/EditRandomSlotDialogContent.tsx
 #: src/components/slot_scheduler/EditTimeSlotDialogContent.tsx
 #: src/components/slot_scheduler/FillerListSlotProgrammingForm.tsx
@@ -2740,6 +2896,10 @@ msgstr "Filter by {label}"
 #~ msgid "Filter which subtitle tracks are considered<0/><1>Any: </1> All subtitle tracks are considered <2/><3>Forced: </3>Only consider <4>\"forced\"</4>subtitle tracks <5/><6>Default: </6>Only consider default subtitle tracks <7/><8>None: </8> Do not select any subtitles"
 #~ msgstr "Filter which subtitle tracks are considered<0/><1>Any: </1> All subtitle tracks are considered <2/><3>Forced: </3>Only consider <4>\"forced\"</4>subtitle tracks <5/><6>Default: </6>Only consider default subtitle tracks <7/><8>None: </8> Do not select any subtitles"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Find lineups"
+msgstr "Find lineups"
+
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Finish"
 msgstr "Finish"
@@ -2772,6 +2932,10 @@ msgstr "Fixed Interval"
 msgid "Flex"
 msgstr "Flex"
 
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "Flex (filler or offline)"
+msgstr "Flex (filler or offline)"
+
 #: src/components/channel_config/AddProgrammingButton.tsx
 msgid "Flex Slot..."
 msgstr "Flex Slot..."
@@ -2790,6 +2954,11 @@ msgstr "Flex Style"
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Follow these steps to set up your first channel. Each step will update upon completion. You can skip setup at any time and do all of this from the menu later."
 msgstr "Follow these steps to set up your first channel. Each step will update upon completion. You can skip setup at any time and do all of this from the menu later."
+
+#. placeholder {0}: mirror.sourceChannelName
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Follows <0>{0}</0> from {sourceName}. Last rebuilt {synced}."
+msgstr "Follows <0>{0}</0> from {sourceName}. Last rebuilt {synced}."
 
 #: src/components/settings/media_source/PlexServerEditDialog.tsx
 msgid "For more details on manually retrieving a Plex token, see <0>here</0>"
@@ -2874,6 +3043,10 @@ msgstr "Grouping works as follows:"
 #: src/pages/guide/GuidePage.tsx
 msgid "Guide"
 msgstr "Guide"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Guide source"
+msgstr "Guide source"
 
 #: src/pages/guide/GuidePage.tsx
 msgid "Guide Start Time"
@@ -3111,6 +3284,10 @@ msgstr "Items from any filler list will not be chosen more frequently than this 
 msgid "Jellyfin"
 msgstr "Jellyfin"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Keep in sync with the guide"
+msgstr "Keep in sync with the guide"
+
 #: src/components/search/SearchInput.tsx
 #: src/components/smart_collections/CreateSmartCollectionDialog.tsx
 msgid "Keywords"
@@ -3172,6 +3349,10 @@ msgstr "Least channels (e.g. stereo)"
 msgid "Leave blank to use the channel's icon."
 msgstr "Leave blank to use the channel's icon."
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Length"
+msgstr "Length"
+
 #: src/pages/welcome/WelcomePage.tsx
 #~ msgid "Let's get started..."
 #~ msgstr "Let's get started..."
@@ -3202,6 +3383,10 @@ msgstr "Library"
 msgid "Library Clip (not yet implemented)"
 msgstr "Library Clip (not yet implemented)"
 
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "Library matches"
+msgstr "Library matches"
+
 #. placeholder {0}: library.name
 #: src/routes/media_sources_/$mediaSourceId/libraries_.$libraryId.tsx
 msgid "Library: {0}"
@@ -3227,6 +3412,10 @@ msgstr "Light"
 msgid "Linear"
 msgstr "Linear"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Lineup"
+msgstr "Lineup"
+
 #: src/components/slot_scheduler/SlotLinkingControl.tsx
 #: src/components/slot_scheduler/SlotLinkingControl.tsx
 msgid "Link Mode"
@@ -3245,6 +3434,24 @@ msgstr "Linked slots advance episode progression together sequentially."
 msgid "List"
 msgstr "List"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "listed"
+msgstr "listed"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Listed title"
+msgstr "Listed title"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Listed titles"
+msgstr "Listed titles"
+
+#. placeholder {0}: dayjs(preview.window.start).format('ddd MMM D')
+#. placeholder {1}: dayjs(preview.window.end).format('ddd MMM D')
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Listings {0} – {1}"
+msgstr "Listings {0} – {1}"
+
 #: src/components/programs/Actors.tsx
 msgid "Load More"
 msgstr "Load More"
@@ -3256,6 +3463,10 @@ msgstr "Load Stream"
 #: src/pages/channels/RandomSlotEditorPage.tsx
 msgid "Loading"
 msgstr "Loading"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Loading listings…"
+msgstr "Loading listings…"
 
 #: src/components/ui/patterns/AppShell/HelpMenu.tsx
 msgid "Loading version…"
@@ -3369,6 +3580,7 @@ msgstr "Manually add an access token from your Emby server"
 msgid "Manually add an access token from your Jellyfin server"
 msgstr "Manually add an access token from your Jellyfin server"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
 #: src/components/profiles/condition/ConditionGroupEditor.tsx
 #: src/pages/system/TroubleshootPage.tsx
 msgid "Match"
@@ -3389,6 +3601,11 @@ msgstr "Match audio streams whose title contains this text (case-insensitive)"
 #: src/pages/system/TroubleshootPage.tsx
 msgid "Matched"
 msgstr "Matched"
+
+#. placeholder {0}: mirror.sourceChannelName
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Matches for {0}"
+msgstr "Matches for {0}"
 
 #: src/components/ui/table/filters/RangeFilter.tsx
 msgid "Max"
@@ -3560,6 +3777,10 @@ msgstr "Move down"
 msgid "Move up"
 msgstr "Move up"
 
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "movie"
+msgstr "movie"
+
 #: src/components/channel_config/SelectedProgrammingList.tsx
 #: src/components/profiles/condition/types.ts
 msgid "Movie"
@@ -3615,6 +3836,7 @@ msgstr "Must use a valid URL, or empty."
 #: src/components/custom-shows/EditCustomShowForm.tsx
 #: src/components/filler/EditFillerListForm.tsx
 #: src/components/fillers/FillerListsView.tsx
+#: src/components/guide-mirror/GuideSourceDialog.tsx
 #: src/components/MediaSourceLibraryTable.tsx
 #: src/components/profiles/StreamSelectionProfilesTable.tsx
 #: src/components/settings/ConnectMediaSources.tsx
@@ -3644,6 +3866,7 @@ msgstr "Name can only contain alphanumeric characters, dashes, and underscores"
 msgid "Need at least one path"
 msgstr "Need at least one path"
 
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
 #: src/components/settings/media_source/EditMediaSourceLibrariesDialog.tsx
 msgid "never"
 msgstr "never"
@@ -3742,6 +3965,10 @@ msgstr "No channels found. Create a channel first."
 msgid "No channels match this filter."
 msgstr "No channels match this filter."
 
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "No channels match."
+msgstr "No channels match."
+
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
 msgid "No condition"
 msgstr "No condition"
@@ -3761,6 +3988,10 @@ msgstr "No libraries are enabled yet. Tunarr only syncs content from enabled lib
 #: src/components/settings/media_source/MediaSourceLibrariesChip.tsx
 msgid "No libraries enabled"
 msgstr "No libraries enabled"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "No lineups for that postal code"
+msgstr "No lineups for that postal code"
 
 #: src/pages/welcome/WelcomePage.tsx
 #~ msgid "No media sources connected."
@@ -3881,6 +4112,14 @@ msgstr "Not assigned"
 msgid "Not found!"
 msgstr "Not found!"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Not in library"
+msgstr "Not in library"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Not loaded yet"
+msgstr "Not loaded yet"
+
 #: src/components/MediaSourceLibraryTable.tsx
 msgid "Not synced"
 msgstr "Not synced"
@@ -3973,6 +4212,10 @@ msgstr "Operator"
 msgid "Optional friendly name for this rule"
 msgstr "Optional friendly name for this rule"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Optional. Shown when picking a source."
+msgstr "Optional. Shown when picking a source."
+
 #: src/components/channels/ChannelOptionsButton.tsx
 msgid "Options"
 msgstr "Options"
@@ -3997,6 +4240,10 @@ msgstr "Order of programming within the slot"
 #: src/components/channel_config/ChannelProgrammingOrganizeOptions.tsx
 msgid "Organize"
 msgstr "Organize"
+
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "Other"
+msgstr "Other"
 
 #: src/components/profiles/condition/types.ts
 msgid "Other Video"
@@ -4107,6 +4354,10 @@ msgstr "Percentage-Based"
 msgid "Period"
 msgstr "Period"
 
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Pick a real channel from a TV guide. Tunarr matches what it airs to your library and builds a channel that follows the same weekly lineup."
+msgstr "Pick a real channel from a TV guide. Tunarr matches what it airs to your library and builds a channel that follows the same weekly lineup."
+
 #: src/components/programming_controls/RemoveShowsModal.tsx
 msgid "Pick specific programming to remove from the channel."
 msgstr "Pick specific programming to remove from the channel."
@@ -4176,6 +4427,12 @@ msgstr "Playlists"
 #~ msgid "Playlists are ordered lists of videos that play like the episodes of a single TV show. When you add a playlist to a channel, the scheduling tools treat its videos as if they belonged to one show."
 #~ msgstr "Playlists are ordered lists of videos that play like the episodes of a single TV show. When you add a playlist to a channel, the scheduling tools treat its videos as if they belonged to one show."
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+#: src/components/guide-mirror/MirrorPreview.tsx
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Plays"
+msgstr "Plays"
+
 #: src/components/channel_config/ChannelProgrammingSort.tsx
 #~ msgid "Plays shows in a random order, one episode at a time, keeping each show's episodes in sequence. Each show starts at a random episode. Use Block Shuffle to start every show at its first episode or to loop shorter shows."
 #~ msgstr "Plays shows in a random order, one episode at a time, keeping each show's episodes in sequence. Each show starts at a random episode. Use Block Shuffle to start every show at its first episode or to loop shorter shows."
@@ -4192,9 +4449,17 @@ msgstr "Plays the channel's programming only between the hours you set. Flex fil
 #~ msgid "Plays the channel's programming only between the hours you set. Flex fills the rest of the day. Removes existing Flex first."
 #~ msgstr "Plays the channel's programming only between the hours you set. Flex fills the rest of the day. Removes existing Flex first."
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Plays the exact episode or movie listed"
+msgstr "Plays the exact episode or movie listed"
+
 #: src/components/programming_controls/AddReplicateModal.tsx
 msgid "Please choose a value greater than 1"
 msgstr "Please choose a value greater than 1"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Plex"
+msgstr "Plex"
 
 #: src/components/settings/media_source/AddMediaSourceButton.tsx
 msgid "Plex (Auto)"
@@ -4204,6 +4469,22 @@ msgstr "Plex (Auto)"
 msgid "Plex (Manual)"
 msgstr "Plex (Manual)"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Plex did not return lineups"
+msgstr "Plex did not return lineups"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Plex guide"
+msgstr "Plex guide"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Plex server"
+msgstr "Plex server"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Plex's guide service is undocumented. Tunarr reads it the way Plex's own apps appear to, through your Plex server's sign-in, but this could not be tested against Plex and may stop working."
+msgstr "Plex's guide service is undocumented. Tunarr reads it the way Plex's own apps appear to, through your Plex server's sign-in, but this could not be tested against Plex and may stop working."
+
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
 msgid "Position"
@@ -4212,6 +4493,10 @@ msgstr "Position"
 #: src/components/slot_scheduler/SlotFillerDialogPanel.tsx
 msgid "Post"
 msgstr "Post"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Postal code"
+msgstr "Postal code"
 
 #: src/components/slot_scheduler/SlotFillerDialogPanel.tsx
 msgid "Pre"
@@ -4442,6 +4727,20 @@ msgstr "Ready-made channel recipes. A blueprint names rules, not programs, so it
 msgid "Rebuild each cycle"
 msgstr "Rebuild each cycle"
 
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Rebuild when the guide source refreshes"
+msgstr "Rebuild when the guide source refreshes"
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Rebuilding…"
+msgstr "Rebuilding…"
+
+#. placeholder {0}: summary.slotCount
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Rebuilt {0} slots"
+msgstr "Rebuilt {0} slots"
+
 #: src/components/programming_controls/AddRedirectModal.tsx
 msgid "Redirect duration"
 msgstr "Redirect duration"
@@ -4470,8 +4769,13 @@ msgid "Redirect..."
 msgstr "Redirect..."
 
 #: src/hooks/useVersion.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 msgid "Refresh"
 msgstr "Refresh"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Refresh every (hours)"
+msgstr "Refresh every (hours)"
 
 #: src/pages/settings/MediaSourceSettingsPage.tsx
 #: src/pages/settings/MediaSourceSettingsPage.tsx
@@ -4715,6 +5019,10 @@ msgstr "Restrict search fields"
 msgid "Results"
 msgstr "Results"
 
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Resync now"
+msgstr "Resync now"
+
 #: src/components/channels/BulkAssignFillersDialog.tsx
 #: src/components/fillers/AssignFillerToChannelsDialog.tsx
 msgid "Retry"
@@ -4723,6 +5031,10 @@ msgstr "Retry"
 #: src/components/channel_config/SelectedProgrammingActions.tsx
 msgid "Review"
 msgstr "Review"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Review and create"
+msgstr "Review and create"
 
 #: src/components/channel_config/SelectedProgrammingActions.tsx
 msgid "Review Selections"
@@ -4786,6 +5098,14 @@ msgstr "Run Troubleshooter"
 msgid "Running..."
 msgstr "Running..."
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Same clock time as listed"
+msgstr "Same clock time as listed"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Same moment, my time zone"
+msgstr "Same moment, my time zone"
+
 #: src/components/settings/ffmpeg/TranscodeConfigAudioSettingsForm.tsx
 msgid "Sample rate cannot be changed when copying input audio"
 msgstr "Sample rate cannot be changed when copying input audio"
@@ -4819,6 +5139,10 @@ msgstr "Sample rate cannot be changed when copying input audio"
 #: src/pages/settings/XmlTvSettingsPage.tsx
 msgid "Save"
 msgstr "Save"
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Save and rebuild"
+msgstr "Save and rebuild"
 
 #: src/components/channels/ChannelOptionsMenu.tsx
 msgid "Save as Blueprint"
@@ -4888,6 +5212,10 @@ msgstr "Search"
 #: src/components/ui/patterns/AppShell/ShellTopBar.tsx
 msgid "Search ({searchShortcut})"
 msgstr "Search ({searchShortcut})"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "Search by name or number"
+msgstr "Search by name or number"
 
 #: src/components/profiles/StreamSelectionPreviewPanel.tsx
 #: src/pages/system/TroubleshootPage.tsx
@@ -5206,6 +5534,10 @@ msgstr "Smart Collection - {0}"
 msgid "Smart Collection: {0}"
 msgstr "Smart Collection: {0}"
 
+#: src/components/guide-mirror/MirrorTargetSelect.tsx
+msgid "Smart collections"
+msgstr "Smart collections"
+
 #: src/components/shell/CommandPaletteContainer.tsx
 #: src/components/shell/useShellNav.tsx
 #: src/components/smart_collections/SmartCollectionsView.tsx
@@ -5283,6 +5615,7 @@ msgid "Soundtrack"
 msgstr "Soundtrack"
 
 #: src/components/MediaSourceLibraryTable.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 #: src/pages/system/TroubleshootPage.tsx
 msgid "Source"
 msgstr "Source"
@@ -5319,6 +5652,10 @@ msgstr "Started {startedAgo} - {remainingTime}remaining"
 msgid "Starting Episode"
 msgstr "Starting Episode"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Starts"
+msgstr "Starts"
+
 #: src/components/channels/ChannelsView.tsx
 #: src/components/shell/useShellNav.tsx
 msgid "Status"
@@ -5341,6 +5678,10 @@ msgstr "Stealth Mode"
 #: src/pages/channels/ChannelsPage.tsx
 #~ msgid "Stealth?"
 #~ msgstr "Stealth?"
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "Stop copying"
+msgstr "Stop copying"
 
 #: src/components/MediaSourceLibraryTable.tsx
 msgid "Stop syncing this library"
@@ -5468,6 +5809,10 @@ msgstr "Successfully scheduled {taskId} (running in background)."
 msgid "Successfully updated Media Source settings."
 msgstr "Successfully updated Media Source settings."
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Suggested for listings not in your library: <0>{suggestion}</0>. Pick it above to fill those slots instead of flex."
+msgstr "Suggested for listings not in your library: <0>{suggestion}</0>. Pick it above to fill those slots instead of flex."
+
 #: src/components/profiles/StreamSelectionPreviewPanel.tsx
 msgid "Supplies the channel name and number to rule conditions."
 msgstr "Supplies the channel name and number to rule conditions."
@@ -5578,6 +5923,7 @@ msgid "The blueprints could not be loaded"
 msgstr "The blueprints could not be loaded"
 
 #: src/components/blueprints/BlueprintCreateDialog.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
 msgid "The channel could not be created"
 msgstr "The channel could not be created"
 
@@ -5597,9 +5943,30 @@ msgstr "The ErsatzTV next backend does not serve this stream mode. It supports H
 msgid "The ErsatzTV next backend ignores some of these settings"
 msgstr "The ErsatzTV next backend ignores some of these settings"
 
+#. placeholder {0}: preview.filledDays.map((d) => weekdays[d]).join(', ')
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "The guide has no listings for {0}. Those days copy the nearest similar day."
+msgstr "The guide has no listings for {0}. Those days copy the nearest similar day."
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "The guide source could not be added"
+msgstr "The guide source could not be added"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "The guide sources could not be loaded"
+msgstr "The guide sources could not be loaded"
+
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
 msgid "The image will be rendered at its actual size without any scaling applied."
 msgstr "The image will be rendered at its actual size without any scaling applied."
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "The last rebuild failed:"
+msgstr "The last rebuild failed:"
+
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "The last refresh failed:"
+msgstr "The last refresh failed:"
 
 #: src/hooks/useVersion.tsx
 msgid "The loaded version of the Tunarr UI does not match the server. Reload the browser to get the latest. If this message persists, clear your browser cache and reload."
@@ -5609,9 +5976,22 @@ msgstr "The loaded version of the Tunarr UI does not match the server. Reload th
 msgid "The media server stopped reporting this library on {since}. Its programs and channel schedules are preserved. Tunarr will not scan it until the server reports it again."
 msgstr "The media server stopped reporting this library on {since}. Its programs and channel schedules are preserved. Tunarr will not scan it until the server reports it again."
 
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "The mirror could not be saved"
+msgstr "The mirror could not be saved"
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+#: src/pages/channels/CopyCableChannelPage.tsx
+msgid "The preview could not be built"
+msgstr "The preview could not be built"
+
 #: src/components/blueprints/BlueprintCreateDialog.tsx
 msgid "The preview could not be loaded"
 msgstr "The preview could not be loaded"
+
+#: src/components/guide-mirror/ChannelMirrorCard.tsx
+msgid "The rebuild did not finish"
+msgstr "The rebuild did not finish"
 
 #: src/components/profiles/StreamSelectionPreviewPanel.tsx
 #~ msgid "The rules changed since this test ran. Run it again."
@@ -5820,6 +6200,10 @@ msgstr "This slot's playlist was deleted, so the slot cannot be scheduled. Choos
 msgid "Threads"
 msgstr "Threads"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Three letters, e.g. usa, can, gbr"
+msgstr "Three letters, e.g. usa, can, gbr"
+
 #: src/components/channel_config/ChannelPropertiesEditor.tsx
 msgid "Thumbnail URL"
 msgstr "Thumbnail URL"
@@ -5859,6 +6243,10 @@ msgstr "Time Slots"
 #: src/components/channel_config/ChannelProgrammingOrganizeOptions.tsx
 msgid "Time Slots..."
 msgstr "Time Slots..."
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Times"
+msgstr "Times"
 
 #: src/pages/system/SystemLogsPage.tsx
 msgid "Timestamp"
@@ -6122,6 +6510,10 @@ msgstr "Update"
 msgid "Update Play Status"
 msgstr "Update Play Status"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "Upload an XMLTV file (.xml or .xml.gz). Upload it again to update the listings."
+msgstr "Upload an XMLTV file (.xml or .xml.gz). Upload it again to update the listings."
+
 #: src/components/settings/media_source/EmbyServerEditDialog.tsx
 #: src/components/settings/media_source/JelllyfinServerEditDialog.tsx
 #: src/components/settings/media_source/PlexServerEditDialog.tsx
@@ -6314,6 +6706,11 @@ msgstr "Week"
 msgid "Weekly"
 msgstr "Weekly"
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Weekly slots"
+msgstr "Weekly slots"
+
 #: src/components/channel_config/ChannelFlexConfig.tsx
 #: src/components/slot_scheduler/RandomSlotTable.tsx
 msgid "Weight"
@@ -6352,6 +6749,10 @@ msgstr "What the ErsatzTV next worker recorded the last few times this channel f
 msgid "When a library scan adds a new episode of a show this schedule plays, it airs at the time below on the next day, in the first slot that plays that show. It then joins the normal rotation. The guide marks the airing as a premiere."
 msgstr "When a library scan adds a new episode of a show this schedule plays, it airs at the time below on the next day, in the first slot that plays that show. It then joins the normal rotation. The guide marks the airing as a premiere."
 
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "When a show is not in my library, play"
+msgstr "When a show is not in my library, play"
+
 #: src/components/channel_config/WatermarkTimingFields.tsx
 msgid "When enabled, intermittent watermarks fade in immediately when a stream is initialized. When disabled, the first watermark fade-in occurs after a full period."
 msgstr "When enabled, intermittent watermarks fade in immediately when a stream is initialized. When disabled, the first watermark fade-in occurs after a full period."
@@ -6388,6 +6789,12 @@ msgstr "Will force use of a software filters (e.g. scale, pad, etc.) despite har
 msgid "XMLTV"
 msgstr "XMLTV"
 
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "XMLTV file"
+msgstr "XMLTV file"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
 #: src/pages/welcome/WelcomePage.tsx
 msgid "XMLTV guide"
 msgstr "XMLTV guide"
@@ -6395,6 +6802,11 @@ msgstr "XMLTV guide"
 #: src/pages/system/StatusPage.tsx
 msgid "XMLTV Link:"
 msgstr "XMLTV Link:"
+
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+#: src/components/guide-mirror/GuideSourceDialog.tsx
+msgid "XMLTV URL"
+msgstr "XMLTV URL"
 
 #: src/components/channels/ChannelsView.tsx
 #: src/components/channels/ChannelsView.tsx
@@ -6450,6 +6862,10 @@ msgstr "You must create at least one <0>filler list</0> before assigning filler 
 #: src/pages/channels/BlueprintsPage.tsx
 msgid "Your blueprints"
 msgstr "Your blueprints"
+
+#: src/components/guide-mirror/MirrorPreview.tsx
+msgid "Your choice"
+msgstr "Your choice"
 
 #. placeholder {0}: field.value
 #: src/components/programming_controls/AddReplicateModal.tsx

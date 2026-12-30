@@ -37,6 +37,7 @@ import { Route as LibraryFillersRouteImport } from './routes/library/fillers';
 import { Route as LibraryCustomShowsRouteImport } from './routes/library/custom-shows';
 import { Route as ChannelsTestRouteImport } from './routes/channels_/test';
 import { Route as ChannelsNewRouteImport } from './routes/channels_/new';
+import { Route as ChannelsCopyCableRouteImport } from './routes/channels_/copy-cable';
 import { Route as ChannelsBlueprintsRouteImport } from './routes/channels_/blueprints';
 import { Route as ChannelsAutoCreateRouteImport } from './routes/channels_/auto-create';
 import { Route as ChannelsChannelIdRouteRouteImport } from './routes/channels_/$channelId/route';
@@ -211,6 +212,11 @@ const ChannelsTestRoute = ChannelsTestRouteImport.update({
 const ChannelsNewRoute = ChannelsNewRouteImport.update({
   id: '/channels_/new',
   path: '/channels/new',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ChannelsCopyCableRoute = ChannelsCopyCableRouteImport.update({
+  id: '/channels_/copy-cable',
+  path: '/channels/copy-cable',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ChannelsBlueprintsRoute = ChannelsBlueprintsRouteImport.update({
@@ -422,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/channels/$channelId': typeof ChannelsChannelIdRouteRouteWithChildren;
   '/channels/auto-create': typeof ChannelsAutoCreateRoute;
   '/channels/blueprints': typeof ChannelsBlueprintsRoute;
+  '/channels/copy-cable': typeof ChannelsCopyCableRoute;
   '/channels/new': typeof ChannelsNewRoute;
   '/channels/test': typeof ChannelsTestRoute;
   '/library/custom-shows': typeof LibraryCustomShowsRoute;
@@ -485,6 +492,7 @@ export interface FileRoutesByTo {
   '/welcome': typeof WelcomeRoute;
   '/channels/auto-create': typeof ChannelsAutoCreateRoute;
   '/channels/blueprints': typeof ChannelsBlueprintsRoute;
+  '/channels/copy-cable': typeof ChannelsCopyCableRoute;
   '/channels/new': typeof ChannelsNewRoute;
   '/channels/test': typeof ChannelsTestRoute;
   '/library/custom-shows': typeof LibraryCustomShowsRoute;
@@ -549,6 +557,7 @@ export interface FileRoutesById {
   '/channels_/$channelId': typeof ChannelsChannelIdRouteRouteWithChildren;
   '/channels_/auto-create': typeof ChannelsAutoCreateRoute;
   '/channels_/blueprints': typeof ChannelsBlueprintsRoute;
+  '/channels_/copy-cable': typeof ChannelsCopyCableRoute;
   '/channels_/new': typeof ChannelsNewRoute;
   '/channels_/test': typeof ChannelsTestRoute;
   '/library/custom-shows': typeof LibraryCustomShowsRoute;
@@ -616,6 +625,7 @@ export interface FileRouteTypes {
     | '/channels/$channelId'
     | '/channels/auto-create'
     | '/channels/blueprints'
+    | '/channels/copy-cable'
     | '/channels/new'
     | '/channels/test'
     | '/library/custom-shows'
@@ -679,6 +689,7 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/channels/auto-create'
     | '/channels/blueprints'
+    | '/channels/copy-cable'
     | '/channels/new'
     | '/channels/test'
     | '/library/custom-shows'
@@ -742,6 +753,7 @@ export interface FileRouteTypes {
     | '/channels_/$channelId'
     | '/channels_/auto-create'
     | '/channels_/blueprints'
+    | '/channels_/copy-cable'
     | '/channels_/new'
     | '/channels_/test'
     | '/library/custom-shows'
@@ -808,6 +820,7 @@ export interface RootRouteChildren {
   ChannelsChannelIdRouteRoute: typeof ChannelsChannelIdRouteRouteWithChildren;
   ChannelsAutoCreateRoute: typeof ChannelsAutoCreateRoute;
   ChannelsBlueprintsRoute: typeof ChannelsBlueprintsRoute;
+  ChannelsCopyCableRoute: typeof ChannelsCopyCableRoute;
   ChannelsNewRoute: typeof ChannelsNewRoute;
   ChannelsTestRoute: typeof ChannelsTestRoute;
   LibraryCustomShowsRoute: typeof LibraryCustomShowsRoute;
@@ -1031,6 +1044,13 @@ declare module '@tanstack/react-router' {
       path: '/channels/new';
       fullPath: '/channels/new';
       preLoaderRoute: typeof ChannelsNewRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/channels_/copy-cable': {
+      id: '/channels_/copy-cable';
+      path: '/channels/copy-cable';
+      fullPath: '/channels/copy-cable';
+      preLoaderRoute: typeof ChannelsCopyCableRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/channels_/blueprints': {
@@ -1433,6 +1453,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChannelsChannelIdRouteRoute: ChannelsChannelIdRouteRouteWithChildren,
   ChannelsAutoCreateRoute: ChannelsAutoCreateRoute,
   ChannelsBlueprintsRoute: ChannelsBlueprintsRoute,
+  ChannelsCopyCableRoute: ChannelsCopyCableRoute,
   ChannelsNewRoute: ChannelsNewRoute,
   ChannelsTestRoute: ChannelsTestRoute,
   LibraryCustomShowsRoute: LibraryCustomShowsRoute,

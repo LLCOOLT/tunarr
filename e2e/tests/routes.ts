@@ -67,6 +67,7 @@ export const ROUTES: Record<string, RouteTarget> = {
   '/channels/new': () => ['/channels/new'],
   '/channels/auto-create': () => ['/channels/auto-create'],
   '/channels/blueprints': () => ['/channels/blueprints'],
+  '/channels/copy-cable': () => ['/channels/copy-cable'],
   '/channels/test': { skip: 'Placeholder route that renders static text' },
   '/channels/$channelId': eachChannel(''),
   '/channels/$channelId/': eachChannel('/'),
