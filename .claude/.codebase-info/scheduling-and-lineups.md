@@ -105,13 +105,23 @@ Opt-in reshuffle-on-loop for slot channels (design in `plans/schedules-reshuffle
   boundary service. Reentrancy lets a caller already holding the lock (e.g. the reconciler) call
   into another lock-taking operation (e.g. regenerate) without deadlocking.
 - Save rules: a slot save keeps `rebuildEachCycle` at its request value, falling back to the
-  lineup's existing value, falling back to off — the server never defaults it on, since slice 4's
-  web toggle doesn't exist yet. Turning it on assigns a new `scheduleSeed`, clears `cycles`, and
+  lineup's existing value, falling back to off — the save path never defaults it on (the TV-style
+  upgrade pass below turns it on once per existing channel). Turning it on assigns a new `scheduleSeed`, clears `cycles`, and
   writes `startTime` to `cycleStartTime(now)` exactly before building the first cycle. A manual
   save clears `rebuildEachCycle`, `cycles`, and `nextCycleSnapshot`.
 - Lineups with `onDemandConfig` never rebuild. `PUT /channels/:id` takes the lock and ignores an
   incoming `startTime` on rebuilding channels, because the server owns it. Each pass builds a capped
   number of cycles, and every cycle write also syncs `channel_programs`.
+
+## TV-style upgrade
+
+- `server/src/services/scheduling/TvStyleChannelService.ts`, started in the background by
+  `services/startup/TvStyleChannelsStartupTask.ts` and gated by `system.autoTvStyleChannels`
+  (default on). Design in `plans/tv-style-channels.md`.
+- Once per channel: slot channels get `rebuildEachCycle` on; manual lists become rebuilding
+  random-slot schedules (`listLineupConversion.ts` plans the slots), after a backup in
+  `<data>/backups/list-lineups/`. `POST /channels/:id/restore-list-lineup` undoes a conversion.
+- The lineup's optional `tvStyle` field records what was done; only `updateLineupConfig` writes it.
 
 ## Related
 

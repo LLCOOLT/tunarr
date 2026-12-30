@@ -46,6 +46,12 @@ Tunarr offers a range of tools for modifying channel schedules. Before diving in
 
     Insert commercial-style breaks within programs using filler content.
 
+-   **[TV-Style Channels](tv-style-channels.md)**
+
+    ---
+
+    Keep every channel rebuilding with new content, including channels programmed as a list.
+
 -   **[Replicate](replicate.md)**
 
     ---
@@ -72,3 +78,4 @@ Tunarr offers a range of tools for modifying channel schedules. Before diving in
 | Simulate TV commercial breaks within programs | [Mid-Roll Breaks](mid-roll-breaks.md) |
 | Extend a schedule before applying other tools | [Replicate](replicate.md) |
 | Clean up fragmented flex time | [Consolidate](consolidate.md) |
+| Keep old channels picking up new content | [TV-Style Channels](tv-style-channels.md) |

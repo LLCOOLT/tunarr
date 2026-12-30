@@ -162,7 +162,9 @@ New optional fields need no `ChannelLineupMigrator` step.
 - The server does not default `rebuildEachCycle` on when a save request omits it, because slice 4's
   web toggle hasn't landed yet and a server-side default would silently enable rebuilding with no
   UI to see or turn it off. The web form defaults the toggle on for new slot schedules once it ships;
-  existing slot channels stay off until the owner turns it on.
+  existing slot channels stay off until the owner turns it on. The later TV-style upgrade pass
+  (`plans/tv-style-channels.md`) turns it on once per existing slot channel at startup, gated by a
+  system setting; the save path itself still never defaults it on.
 - Helper text says that shuffles change each cycle, ordered shows continue, and time slots ignore
   `maxDays`.
 - A slot save keeps the toggle state and resets seed, cycles, snapshots and `startTime`.

@@ -99,6 +99,7 @@ nav:
           #- Balance: configure/scheduling/balance.md
           - Mid-Roll Breaks: configure/scheduling/mid-roll-breaks.md
           - Premieres and Rerun Weighting: configure/scheduling/premieres-and-rerun-weighting.md
+          - TV-Style Channels: configure/scheduling/tv-style-channels.md
           - Replicate: configure/scheduling/replicate.md
           - Consolidate: configure/scheduling/consolidate.md
       - Clients:
