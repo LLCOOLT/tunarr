@@ -109,6 +109,16 @@ describe('matchTitle', () => {
     expect(candidates.map((c) => c.id)).toContain('office-uk');
   });
 
+  test('a country tag picks between shows of one title', () => {
+    expect(matchTitle(index, { title: 'The Office (UK)' }).best).toMatchObject({
+      id: 'office-uk',
+      confidence: 0.95,
+    });
+    expect(matchTitle(index, { title: 'The Office (US)' }).best?.id).toBe(
+      'office-us',
+    );
+  });
+
   test('a movie matches on title and year', () => {
     expect(
       matchTitle(index, { title: 'Heat', year: 1995, isMovie: true }).best,

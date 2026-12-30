@@ -74,14 +74,16 @@ for channels that a mirror follows or that a preview asks for (seven `grid` call
 `titleMatching.ts` is pure:
 
 - Normalize: Unicode NFKD without marks, lower case, `&` → `and`, apostrophes dropped, other
-  punctuation → space, a leading `the`/`a`/`an` dropped, trailing `(2019)` and country tags
-  (`(US)`, `(UK)`, …) removed and kept as hints.
-- Shows: an exact normalized title is confidence 1.0; several candidates are ranked by year
-  (listing `date` against the show's year) and then episode count. A close title (token-set
-  similarity ≥ 0.85) scores below 0.9.
+  punctuation → space, a leading `the` dropped (not `a`/`an`, which start real titles), trailing
+  `(2019)` and country tags (`(US)`, `(UK)`, …) removed and kept as hints.
+- Shows: an exact normalized title is confidence 1.0; several candidates are ranked by a country
+  tag both carry, then by year (the show must have started by the listing's `date`; the closest
+  start wins, 0.95), then by episode count (0.9); the rest score 0.7. A close title (Levenshtein
+  ratio ≥ 0.85) scores 0.6–0.85.
 - Movies: an airing is a movie when a category says so (`Movie`, `Film`, `Feature Film`), Plex
   says `type: movie`, or no show matches and a movie does. Title plus a year within one scores
-  1.0; title without a year 0.75.
+  1.0; a year further off 0.6 of that; no year 0.85 for the only movie of that title, 0.75 when
+  there are several. Automatic matches below 0.6 are not used.
 - An override from the user (per title, keyed by the normalized title) always wins, at 1.0.
 
 ## Building the schedule
@@ -190,7 +192,7 @@ URL, so it cannot reach a log line; `PlexRequestRedacter` already strips it from
 - Slots last until the next slot starts. A library episode shorter than its listing leaves flex
   (or filler, if the user adds it) at the end of the slot, which is how a channel without ads looks.
 - An episode longer than its listing runs over and the next slot starts late (up to 15 minutes);
-  past that the next slot is skipped.
+  a slot reached later than that plays flex until the slot after it.
 - Mirrors follow the server's time zone, like every time-slot schedule.
 - The Plex source is experimental and unverified (above).
 - Custom shows a mirror creates stay when the channel is deleted (they are ordinary playlists).

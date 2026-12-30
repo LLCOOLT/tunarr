@@ -184,29 +184,36 @@ function showMatches(
   index: LibraryIndex,
   key: string,
   airingYear: number | undefined,
+  airingCountry: string | undefined,
 ): TitleMatch[] {
   const exact = index.showsByKey.get(key) ?? [];
   const out: TitleMatch[] = [];
+  const sameCountry = (show: LibraryShow) =>
+    airingCountry !== undefined &&
+    normalizeTitle(show.title).country === airingCountry;
   // With several shows of one title (a remake, or one library per server),
-  // the year breaks the tie: the show must have started by the airing's
-  // year, and the closest start wins. An episode's listed date is usually its
-  // own air date, so a single candidate is never marked down for its year.
+  // a country tag on both ("The Office (US)") picks one; else the year
+  // breaks the tie: the show must have started by the airing's year, and the
+  // closest start wins. An episode's listed date is usually its own air
+  // date, so a single candidate is never marked down for its year.
   const ranked = orderBy(
     exact,
     [
+      (s) => (sameCountry(s) ? 0 : 1),
       (s) =>
         airingYear !== undefined && s.year !== undefined && s.year <= airingYear
           ? airingYear - s.year
           : Number.MAX_SAFE_INTEGER,
       (s) => s.episodeCount,
     ],
-    ['asc', 'desc'],
+    ['asc', 'asc', 'desc'],
   );
   ranked.forEach((show, i) => {
     const yearBroke =
-      airingYear !== undefined &&
-      show.year !== undefined &&
-      show.year <= airingYear;
+      sameCountry(show) ||
+      (airingYear !== undefined &&
+        show.year !== undefined &&
+        show.year <= airingYear);
     const confidence =
       exact.length === 1 ? 1 : i === 0 ? (yearBroke ? 0.95 : 0.9) : 0.7;
     out.push({
@@ -291,7 +298,7 @@ export function matchTitle(
     return { best: undefined, candidates: [] };
   }
   const year = airing.year ?? normalized.year;
-  const shows = showMatches(index, normalized.key, year);
+  const shows = showMatches(index, normalized.key, year, normalized.country);
   const movies = movieMatches(index, normalized.key, year);
   // The preferred kind wins a tie at equal confidence.
   const preferred = airing.isMovie ? movies : shows;
