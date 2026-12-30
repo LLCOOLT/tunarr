@@ -1,0 +1,50 @@
+# The iPhone app. `xcodegen` writes the Xcode project from this file. The project itself is not tracked.
+name: Tunarr
+options:
+  bundleIdPrefix: com.llcoolt
+  deploymentTarget: { iOS: '18.0' }
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Tunarr:
+    type: application
+    platform: iOS
+    sources: [Tunarr]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.llcoolt.tunarr
+        TARGETED_DEVICE_FAMILY: '1'
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Accent
+    info:
+      path: Tunarr/Info.plist
+      properties:
+        CFBundleDisplayName: Tunarr
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: { UIColorName: Launch }
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Tunarr serves plain http. Do not add NSAllowsLocalNetworking: beside it, iOS ignores
+        # NSAllowsArbitraryLoads, and a server reached by a full host name stops working.
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
+        NSLocalNetworkUsageDescription: Tunarr connects to the Tunarr server on your home network.
+        ITSAppUsesNonExemptEncryption: false
+  TunarrTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Tunarr }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+schemes:
+  Tunarr:
+    build: { targets: { Tunarr: all, TunarrTests: [test] } }
+    test: { targets: [TunarrTests] }

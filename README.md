@@ -115,6 +115,8 @@ pnpm turbo dev  # backend at :8000, frontend at :5173/web
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for a full development guide.
 
+This fork also has a native iPhone app. See [ios/README.md](ios/README.md) to build it.
+
 ## Community
 
 - [Discord](https://discord.gg/7tUjBbDxag) — chat, help, and announcements
