@@ -385,6 +385,7 @@ export class StreamProgramCalculator {
               startOffset: lineupItem.startOffsetMs ?? 0,
               customShowId: lineupItem.customShowId,
               ...(lineupItem.premiere ? { isPremiere: true } : {}),
+              ...(lineupItem.event ? { eventName: lineupItem.event.name } : {}),
             } satisfies ProgramStreamLineupItem;
           }
         } else if (backingItem) {

@@ -1201,3 +1201,52 @@ describe('TVGuideService', () => {
     });
   });
 });
+
+describe('guide items for flagged airings', () => {
+  function makeService() {
+    return new TVGuideService(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      { write: vi.fn().mockResolvedValue(undefined) } as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      { push: vi.fn() } as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      { loadAllLineups: vi.fn().mockResolvedValue({}) } as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      { getGuideProgramsByIds: vi.fn().mockResolvedValue([]) } as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      {} as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      { featureFlags: () => ({ xmltvCreditImagesEnabled: false }) } as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      {} as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      {} as any,
+    );
+  }
+
+  it("reports a schedule event's name on the guide API", () => {
+    const service = makeService();
+    const toProgram = (lineupItem: LineupItem) =>
+      service['guideItemToProgram'](
+        makeChannelOrm(),
+        { lineupItem, startTimeMs: 0 },
+        {
+          type: 'flex',
+          duration: lineupItem.durationMs,
+          persisted: false,
+          icon: 'icon.png',
+        },
+      );
+
+    const event = toProgram({
+      type: 'content',
+      id: v4(),
+      durationMs: 1000,
+      event: { id: v4(), name: 'Saturday Movie Night', guideCategory: true },
+    });
+    expect(event.eventName).toBe('Saturday Movie Night');
+
+    const regular = toProgram({ type: 'content', id: v4(), durationMs: 1000 });
+    expect('eventName' in regular).toBe(false);
+  });
+});

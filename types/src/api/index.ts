@@ -47,6 +47,8 @@ export * from './Blueprint.js';
 export * from './CommonSlots.js';
 export * from './CycleFeatures.js';
 export * from './RandomSlots.js';
+export * from './ScheduleEvents.js';
+export * from './SeasonalProgramming.js';
 export * from './Scheduling.js';
 export * from './TimeSlots.js';
 export * from './plexSearch.js';

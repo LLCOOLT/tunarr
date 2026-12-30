@@ -33,6 +33,13 @@ import type {
 } from './slotIteratorState.ts';
 import { cycleFeatureOptions } from './cycleFeatures.ts';
 import type { PlacedPremiere, PremiereTracker } from './premieres.ts';
+import type { EventAiring, EventLimit } from './scheduleEvents.ts';
+import type { ScheduleExtras } from './scheduleExtras.ts';
+import {
+  createScheduleExtras,
+  scheduleExtrasAirings,
+  scheduleExtrasState,
+} from './scheduleExtras.ts';
 import type {
   PaddedProgram,
   SlotIteratorResult,
@@ -65,6 +72,8 @@ export type RandomSlotCycleResult = SlotScheduleResult & {
   iteratorState: SlotIteratorState;
   // Premieres this build placed. Only set when premieres are on.
   premieres?: PlacedPremiere[];
+  // Event airings this build placed. Only set when the schedule has events.
+  eventAirings?: EventAiring[];
 };
 
 class ScheduleContext {
@@ -80,6 +89,7 @@ class ScheduleContext {
   #unschedulablePrograms: SlotSchedulerProgram[];
   #snapshotIterators: SlotIteratorResult['snapshotIterators'];
   #premieres: PremiereTracker | undefined;
+  #extras: ScheduleExtras;
 
   constructor(
     schedule: RandomSlotSchedule,
@@ -113,12 +123,19 @@ class ScheduleContext {
       schedulable,
     );
     this.#premieres = features.premieres;
+    this.#extras = createScheduleExtras(
+      schedule,
+      cycle,
+      +startTime,
+      programMap,
+      this.#random,
+    );
     const { iterators: slotIterators, snapshotIterators } = createSlotIterators(
       schedule.slots,
       programMap,
       this.#random,
       iteratorState,
-      features,
+      { ...features, seasonal: this.#extras.seasonal },
     );
     this.#snapshotIterators = snapshotIterators;
     this.#startTime = this.#timeCursor = startTime;
@@ -152,6 +169,10 @@ class ScheduleContext {
 
   get random(): Random {
     return this.#random;
+  }
+
+  get events() {
+    return this.#extras.events;
   }
 
   advanceTime(by: number | Duration) {
@@ -242,8 +263,10 @@ class ScheduleContext {
         nextSlotIndex: this.#currentSlotIndex,
         slotLastPlayedMs: Object.fromEntries(this.#slotLastPlayed),
         ...(this.#premieres ? { premieres: this.#premieres.snapshot() } : {}),
+        ...scheduleExtrasState(this.#extras),
       },
       ...(this.#premieres ? { premieres: [...this.#premieres.placed] } : {}),
+      ...scheduleExtrasAirings(this.#extras),
     };
   }
 }
@@ -305,6 +328,17 @@ export class RandomSlotScheduler {
         emptySlotCursorMs = +context.timeCursor;
       }
 
+      const eventPrograms = context.events?.fillAt(+context.timeCursor);
+      if (eventPrograms) {
+        for (const program of eventPrograms) {
+          context.pushProgram(program);
+          context.advanceTime(program.duration);
+        }
+        continue;
+      }
+      // Stop the regular schedule in time for the next event.
+      const eventLimit = context.events?.nextLimit(+context.timeCursor);
+
       // Pad to the local wall clock.
       const m = +context.timeCursor.mod(padMs, true);
       if (m > constants.SLACK && padMs - m > constants.SLACK) {
@@ -334,7 +368,11 @@ export class RandomSlotScheduler {
           nextEligibleTime?.isBefore(upperLimit) === true
             ? nextEligibleTime
             : upperLimit;
-        context.pushOrExtendFlex(+flexEnd - +context.timeCursor);
+        context.pushOrExtendFlex(
+          eventLimit
+            ? Math.min(eventLimit.untilMs, +flexEnd - +context.timeCursor)
+            : +flexEnd - +context.timeCursor,
+        );
         continue;
       }
 
@@ -352,8 +390,8 @@ export class RandomSlotScheduler {
       const slotStartMs = +context.timeCursor;
       const maybePrograms =
         currSlot.durationSpec.type === 'fixed'
-          ? this.handleFixedDurationSlot(currSlot, context)
-          : this.handleDynamicDurationSlot(currSlot, context);
+          ? this.handleFixedDurationSlot(currSlot, context, eventLimit)
+          : this.handleDynamicDurationSlot(currSlot, context, eventLimit);
 
       if (!maybePrograms) {
         if (+context.timeCursor === slotStartMs) {
@@ -406,6 +444,13 @@ export class RandomSlotScheduler {
         nextBlockRem < padMs - constants.SLACK
       ) {
         remainingTimeInSlot = padMs - nextBlockRem;
+      }
+      // Padding to the clock must not run into an on-time event.
+      if (eventLimit?.alignment === 'on_time') {
+        remainingTimeInSlot = Math.min(
+          remainingTimeInSlot,
+          Math.max(0, eventLimit.untilMs - totalDuration),
+        );
       }
 
       // We have two options here if there is remaining time in the slot
@@ -555,6 +600,7 @@ export class RandomSlotScheduler {
   private handleFixedDurationSlot(
     currSlot: RandomSlotImpl,
     context: ScheduleContext,
+    eventLimit?: EventLimit,
   ) {
     if (currSlot.durationSpec.type !== 'fixed') {
       throw new Error(
@@ -562,7 +608,14 @@ export class RandomSlotScheduler {
       );
     }
 
-    const slotDuration = currSlot.durationSpec.durationMs;
+    // An event starting inside the slot ends the slot at its start.
+    const eventCut =
+      eventLimit && eventLimit.untilMs <= currSlot.durationSpec.durationMs
+        ? eventLimit
+        : undefined;
+    const slotDuration = eventCut
+      ? eventCut.untilMs
+      : currSlot.durationSpec.durationMs;
 
     let program = context.getNextProgramForSlot(currSlot);
 
@@ -576,8 +629,13 @@ export class RandomSlotScheduler {
       program = { ...program, duration: slotDuration };
     }
 
-    // Program longer than we have left? Add it and move on...
+    // Program longer than we have left? Add it and move on, unless an
+    // on-time event starts first: then it waits for after the event, and
+    // other slots get a chance to fill the time.
     if (program && program.duration > slotDuration) {
+      if (eventCut?.alignment === 'on_time') {
+        return;
+      }
       context.pushProgram(program);
       context.advanceIterator(currSlot);
       context.advanceTime(program.duration);
@@ -600,7 +658,12 @@ export class RandomSlotScheduler {
     for (;;) {
       const nextProgram = context.getNextProgramForSlot(currSlot);
       if (isNull(nextProgram)) break;
-      if (totalDuration + nextProgram.duration > slotDuration) {
+      if (eventCut?.alignment === 'finish_current') {
+        // Finishing the current programme lets one run into the event.
+        if (totalDuration >= slotDuration) {
+          break;
+        }
+      } else if (totalDuration + nextProgram.duration > slotDuration) {
         break;
       }
       const nextPadded = this.createPaddedProgram(nextProgram);
@@ -631,7 +694,8 @@ export class RandomSlotScheduler {
     // Right now, this means we prioritize pre/post filler, then head/tail.
     // Fallback filler gets added outside of this method after we've packed the
     // slot as much as possible.
-    const remainingTime = currSlot.durationMs! - totalDuration;
+    const remainingTime =
+      (eventCut ? slotDuration : currSlot.durationMs!) - totalDuration;
     addHeadAndTailFillerToSlot(
       remainingTime,
       currSlot,
@@ -644,6 +708,7 @@ export class RandomSlotScheduler {
   private handleDynamicDurationSlot(
     currSlot: RandomSlotImpl,
     context: ScheduleContext,
+    eventLimit?: EventLimit,
   ): NonEmptyArray<PaddedProgram> | undefined {
     if (currSlot.durationSpec.type !== 'dynamic') {
       throw new Error('Illegal state');
@@ -652,22 +717,39 @@ export class RandomSlotScheduler {
     }
 
     const paddedPrograms: PaddedProgram[] = [];
+    // Time the slot's programmes take so far, to stop before an event.
+    let placedMs = 0;
+    const programFits = (durationMs: number) =>
+      !eventLimit ||
+      (eventLimit.alignment === 'on_time'
+        ? placedMs + durationMs <= eventLimit.untilMs
+        : placedMs < eventLimit.untilMs);
+    // Filler never runs into an on-time event.
+    const fillerFits = (durationMs: number) =>
+      eventLimit?.alignment !== 'on_time' ||
+      placedMs + durationMs <= eventLimit.untilMs;
 
     let idx = 0;
     do {
       const program = context.getNextProgramForSlot(currSlot);
 
+      if (program && !programFits(program.duration)) {
+        break;
+      }
+
       if (program) {
         const paddedProgram = this.createPaddedProgram(program);
         paddedPrograms.push(paddedProgram);
+        placedMs += paddedProgram.totalDuration;
 
         const preFiller = currSlot.getFillerOfType('pre', {
           slotDuration: -1,
           timeCursor: +context.timeCursor,
         });
 
-        if (preFiller) {
+        if (preFiller && fillerFits(preFiller.duration)) {
           paddedProgram.filler.pre = preFiller;
+          placedMs += preFiller.duration;
         }
 
         const postFilter = currSlot.getFillerOfType('post', {
@@ -675,8 +757,9 @@ export class RandomSlotScheduler {
           timeCursor: +context.timeCursor,
         });
 
-        if (postFilter) {
+        if (postFilter && fillerFits(postFilter.duration)) {
           paddedProgram.filler.post = postFilter;
+          placedMs += postFilter.duration;
         }
 
         currSlot.advanceIterator();
@@ -691,8 +774,9 @@ export class RandomSlotScheduler {
         timeCursor: +context.timeCursor,
       });
 
-      if (headFiller) {
+      if (headFiller && fillerFits(headFiller.duration)) {
         paddedPrograms[0].filler.head = headFiller;
+        placedMs += headFiller.duration;
       }
 
       const tailFilter = currSlot.getFillerOfType('tail', {
@@ -700,7 +784,7 @@ export class RandomSlotScheduler {
         timeCursor: +context.timeCursor,
       });
 
-      if (tailFilter) {
+      if (tailFilter && fillerFits(tailFilter.duration)) {
         paddedPrograms[paddedPrograms.length - 1]!.filler.tail = tailFilter;
       }
 

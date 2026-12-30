@@ -6,7 +6,12 @@ import {
   type RandomSlotCycleResult,
   RandomSlotScheduler,
 } from './RandomSlotsService.ts';
+import { ProgramHolidayTermsService } from './ProgramHolidayTermsService.ts';
 import { ProgramWatchStateService } from './ProgramWatchStateService.ts';
+import {
+  scheduleNeedsHolidays,
+  scheduleNeedsWatchState,
+} from './scheduleExtras.ts';
 import { SlotSchedulerHelper } from './SlotSchedulerHelper.ts';
 import { SlotIteratorStateSchema } from './slotIteratorState.ts';
 
@@ -66,6 +71,8 @@ export class SlotSchedulerService {
     private slotSchedulerHelper: SlotSchedulerHelper,
     @inject(ProgramWatchStateService)
     private watchStateService: ProgramWatchStateService,
+    @inject(ProgramHolidayTermsService)
+    private holidayTermsService: ProgramHolidayTermsService,
   ) {}
 
   async schedule(
@@ -81,9 +88,12 @@ export class SlotSchedulerService {
       );
     }
 
-    const watchedProgramIds =
-      request.schedule.rerunWeighting?.mode === 'unwatched'
-        ? await this.watchStateService.watchedProgramIds(slotPrograms)
+    const watchedProgramIds = scheduleNeedsWatchState(request.schedule)
+      ? await this.watchStateService.watchedProgramIds(slotPrograms)
+      : undefined;
+    const holidayTerms =
+      request.endTime !== undefined && scheduleNeedsHolidays(request.schedule)
+        ? await this.holidayTermsService.termsFor(slotPrograms)
         : undefined;
 
     return new RandomSlotScheduler(request.schedule, {
@@ -98,6 +108,7 @@ export class SlotSchedulerService {
         endTime:
           request.endTime !== undefined ? dayjs(request.endTime) : undefined,
         watchedProgramIds,
+        holidayTerms,
       },
     );
   }

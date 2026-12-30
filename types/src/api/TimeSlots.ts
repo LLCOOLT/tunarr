@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { PremiereConfigSchema, RerunWeightingSchema } from './CycleFeatures.js';
+import { ScheduleEventSchema } from './ScheduleEvents.js';
+import { SeasonalProgrammingSchema } from './SeasonalProgramming.js';
 import { ChannelSchema } from '../schemas/channelSchema.js';
 import { SmartCollection } from '../schemas/collectionsSchema.js';
 import { CustomShowSchema } from '../schemas/customShowsSchema.js';
@@ -165,6 +167,8 @@ export const TimeSlotScheduleSchema = z.object({
   startTomorrow: z.boolean().optional(),
   premieres: PremiereConfigSchema.optional(),
   rerunWeighting: RerunWeightingSchema.optional(),
+  seasonal: SeasonalProgrammingSchema.optional(),
+  events: z.array(ScheduleEventSchema).optional(),
 });
 
 export type TimeSlotSchedule = z.infer<typeof TimeSlotScheduleSchema>;

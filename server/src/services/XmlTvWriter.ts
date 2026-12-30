@@ -396,6 +396,12 @@ export class XmlTvWriter {
         ...(program.show?.genres ?? []),
       ];
       const uniqueCategories: Set<string> = new Set();
+      // A schedule event's airings carry its name ("Saturday Movie Night")
+      // as their first category, when the event asks for it.
+      const event = guideItem.programming.event;
+      if (event?.guideCategory && isNonEmptyString(event.name)) {
+        uniqueCategories.add(event.name);
+      }
       for (const { genre } of genres ?? []) {
         uniqueCategories.add(genre.name);
       }

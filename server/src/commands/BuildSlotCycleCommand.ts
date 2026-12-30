@@ -6,6 +6,7 @@ import { condensedProgramToLineupItem } from '../db/channel/lineupItemConversion
 import type { LineupConfig, LineupItem } from '../db/derived_types/Lineup.ts';
 import { isContentItem } from '../db/derived_types/Lineup.ts';
 import type { PlacedPremiere } from '../services/scheduling/premieres.ts';
+import type { EventAiring } from '../services/scheduling/scheduleEvents.ts';
 import type { IWorkerPool } from '../interfaces/IWorkerPool.ts';
 import type {
   BuiltCycle,
@@ -78,10 +79,14 @@ export class BuildSlotCycleCommand {
             request: { ...request, schedule },
           });
 
-    const items = markPremieres(
-      seq.collect(result.lineup, channelProgramToLineupItem),
+    const items = markEventAirings(
+      markPremieres(
+        seq.collect(result.lineup, channelProgramToLineupItem),
+        startTime,
+        result.premieres ?? [],
+      ),
       startTime,
-      result.premieres ?? [],
+      result.eventAirings ?? [],
     );
 
     return {
@@ -126,6 +131,43 @@ export function markPremieres(
     }
     pending.splice(index, 1);
     return { ...item, premiere: true };
+  });
+}
+
+/**
+ * Flags the content items an event aired: those starting inside one of the
+ * event airings the scheduler placed.
+ */
+export function markEventAirings(
+  items: LineupItem[],
+  cycleStartMs: number,
+  airings: readonly EventAiring[],
+): LineupItem[] {
+  if (airings.length === 0) {
+    return items;
+  }
+
+  let start = cycleStartMs;
+  return items.map((item) => {
+    const itemStart = start;
+    start += item.durationMs;
+    if (!isContentItem(item)) {
+      return item;
+    }
+    const airing = airings.find(
+      ({ startMs, endMs }) => startMs <= itemStart && itemStart < endMs,
+    );
+    if (!airing) {
+      return item;
+    }
+    return {
+      ...item,
+      event: {
+        id: airing.eventId,
+        name: airing.name,
+        guideCategory: airing.guideCategory,
+      },
+    };
   });
 }
 

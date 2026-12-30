@@ -93,6 +93,9 @@ export function mapLineupItemToPlaybackItem(
       ...(lineupItem.type === 'program' && lineupItem.isPremiere
         ? { isPremiere: true }
         : {}),
+      ...(lineupItem.type === 'program' && lineupItem.eventName
+        ? { eventName: lineupItem.eventName }
+        : {}),
     };
   }
 

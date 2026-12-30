@@ -7,6 +7,7 @@ import type {
 } from '@tunarr/types';
 import { isFlexProgram } from '@tunarr/types';
 import type {
+  OverflowConfig,
   TimeSlotSchedule,
   TimeSlotScheduleResult,
 } from '@tunarr/types/api';
@@ -54,6 +55,12 @@ import type {
 } from './slotIteratorState.ts';
 import { cycleFeatureOptions } from './cycleFeatures.ts';
 import type { PlacedPremiere } from './premieres.ts';
+import type { EventAiring } from './scheduleEvents.ts';
+import {
+  createScheduleExtras,
+  scheduleExtrasAirings,
+  scheduleExtrasState,
+} from './scheduleExtras.ts';
 import { TimeSlotImpl } from './TimeSlotImpl.js';
 
 dayjs.extend(duration);
@@ -100,6 +107,8 @@ export type TimeSlotCycleResult = TimeSlotScheduleResult & {
   iteratorState: SlotIteratorState;
   // Premieres this build placed. Only set when premieres are on.
   premieres?: PlacedPremiere[];
+  // Event airings this build placed. Only set when the schedule has events.
+  eventAirings?: EventAiring[];
 };
 
 // eslint-disable-next-line @typescript-eslint/require-await
@@ -144,6 +153,13 @@ export async function scheduleTimeSlots(
     +startTime,
     allPrograms,
   );
+  const extras = createScheduleExtras(
+    schedule,
+    cycle,
+    +startTime,
+    programMap,
+    random,
+  );
   const {
     iterators: slotIterators,
     resetPeriodCallbacks,
@@ -153,7 +169,7 @@ export async function scheduleTimeSlots(
     programMap,
     random,
     cycle.iteratorState,
-    features,
+    { ...features, seasonal: extras.seasonal },
   );
 
   const periodDuration = dayjs.duration(1, schedule.period);
@@ -226,7 +242,17 @@ export async function scheduleTimeSlots(
 
   let lastPeriodIndex = -1;
   let dstActive = timeCursor.utcOffset() !== startOfYear.utcOffset();
+  // The slot a schedule event hands back to starts fresh rather than late,
+  // also when the event ended the previous cycle.
+  let afterEvent = extras.events?.endedAt(+timeCursor) ?? false;
   while (timeCursor.isBefore(upperLimit)) {
+    const eventPrograms = extras.events?.fillAt(+timeCursor);
+    if (eventPrograms) {
+      eventPrograms.forEach(pushProgram);
+      afterEvent = true;
+      continue;
+    }
+
     const inDst = timeCursor.utcOffset() !== startOfYear.utcOffset();
     if (!dstActive && inDst) {
       // We just entered
@@ -295,6 +321,19 @@ export async function scheduleTimeSlots(
       throw new Error('Could not find a suitable slot');
     }
 
+    if (afterEvent) {
+      lateMillis = 0;
+      afterEvent = false;
+    }
+
+    // An event starting inside this slot ends the slot at its start.
+    const eventLimit = extras.events?.nextLimit(+timeCursor);
+    const eventCut =
+      eventLimit && eventLimit.untilMs <= slotDuration ? eventLimit : undefined;
+    if (eventCut) {
+      slotDuration = eventCut.untilMs;
+    }
+
     let program = currSlot.getNextProgram({
       timeCursor: +timeCursor,
       slotDuration: slotDuration,
@@ -327,6 +366,11 @@ export async function scheduleTimeSlots(
 
     // Program longer than we have left? Add it and move on...
     if (program.duration > slotDuration) {
+      // ...unless an on-time event starts first: it waits for after.
+      if (eventCut?.alignment === 'on_time') {
+        pushFlex(slotDuration);
+        continue;
+      }
       channelPrograms.push(program);
       currSlot.advanceIterator();
       timeCursor = timeCursor.add(program.duration);
@@ -345,8 +389,14 @@ export async function scheduleTimeSlots(
     );
     let totalAddedDuration = paddedProgram.totalDuration;
 
-    const effectiveOverflow = currSlot.overflow ??
-      schedule.overflow ?? { type: 'duration', maxMs: 0 };
+    // Before an event, on time means nothing may run into it, and finishing
+    // the current programme means one may.
+    const effectiveOverflow: OverflowConfig = eventCut
+      ? eventCut.alignment === 'on_time'
+        ? { type: 'duration', maxMs: 0 }
+        : { type: 'oneExtra' }
+      : (currSlot.overflow ??
+        schedule.overflow ?? { type: 'duration', maxMs: 0 });
 
     for (;;) {
       const nextProgram = currSlot.getNextProgram({
@@ -508,11 +558,15 @@ export async function scheduleTimeSlots(
     startTime: +t0,
     seed,
     discardCount: mt.getUseCount(),
-    iteratorState: features.premieres
-      ? { ...snapshotIterators(), premieres: features.premieres.snapshot() }
-      : snapshotIterators(),
+    iteratorState: {
+      ...(features.premieres
+        ? { ...snapshotIterators(), premieres: features.premieres.snapshot() }
+        : snapshotIterators()),
+      ...scheduleExtrasState(extras),
+    },
     ...(features.premieres
       ? { premieres: [...features.premieres.placed] }
       : {}),
+    ...scheduleExtrasAirings(extras),
   };
 }

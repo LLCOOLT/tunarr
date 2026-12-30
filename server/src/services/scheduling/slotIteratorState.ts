@@ -41,6 +41,40 @@ export const PremiereStateSchema = z.object({
 
 export type PremiereState = z.infer<typeof PremiereStateSchema>;
 
+// Seasonal programming only, keyed by slot iterator key.
+// `credit` accumulates the in-season share per airing; a seasonal pick spends
+// one. `passes` are the holiday programs a key already drew in its current
+// seasonal pass, for the in-season holidays named by `season`. `deferred`
+// are holiday programs held back out of season, which go first when their
+// season comes.
+export const SeasonalStateSchema = z.object({
+  credit: z.record(z.string(), z.number()).optional(),
+  passes: z
+    .record(
+      z.string(),
+      z.object({ season: z.string(), playedIds: z.string().array() }),
+    )
+    .optional(),
+  deferred: z.record(z.string(), z.string().array()).optional(),
+});
+
+export type SeasonalState = z.infer<typeof SeasonalStateSchema>;
+
+// Schedule events only. `iterators` is where each event's content left off,
+// keyed by event id. `done` holds the windows already filled (keyed by
+// `<eventId>@<startMs>`, valued by the window's end) so a cycle that starts
+// inside one does not air it twice. `newEpisodesAired` holds the episodes a
+// new-episodes event already aired. `lastEndMs` is where the last event
+// airing ended, so a cycle starting there knows it follows an event.
+export const EventStateSchema = z.object({
+  iterators: z.record(z.string(), ProgramIteratorSnapshotSchema).optional(),
+  lastEndMs: z.number().optional(),
+  done: z.record(z.string(), z.number()).optional(),
+  newEpisodesAired: z.record(z.string(), z.string().array()).optional(),
+});
+
+export type EventState = z.infer<typeof EventStateSchema>;
+
 export type ProgramIteratorSnapshot = z.infer<
   typeof ProgramIteratorSnapshotSchema
 >;
@@ -64,6 +98,10 @@ export const SlotIteratorStateSchema = z.object({
 
   // Cycle builds with premieres on only.
   premieres: PremiereStateSchema.optional(),
+
+  // Cycle builds with seasonal programming or events only.
+  seasonal: SeasonalStateSchema.optional(),
+  events: EventStateSchema.optional(),
 });
 
 export type SlotIteratorState = z.infer<typeof SlotIteratorStateSchema>;
@@ -81,4 +119,7 @@ export type SlotCycleOptions = {
   // Programs the media source reports as watched, for rerun weighting's
   // `unwatched` mode.
   watchedProgramIds?: ReadonlySet<string>;
+  // Labels, collections and genres per program id (and its show and
+  // season), for seasonal programming's holiday classifier.
+  holidayTerms?: ReadonlyMap<string, readonly string[]>;
 };

@@ -24,6 +24,15 @@ const ContentLineupItemSchema = z
     // This airing is the program's premiere on the channel, placed by the
     // slot schedule's premieres setting.
     premiere: z.boolean().optional(),
+    // This airing belongs to one of the slot schedule's events (a marathon,
+    // block, ...). `guideCategory` writes the name as an XMLTV category.
+    event: z
+      .object({
+        id: z.string(),
+        name: z.string(),
+        guideCategory: z.boolean().optional(),
+      })
+      .optional(),
   })
   .merge(BaseLineupItemSchema);
 

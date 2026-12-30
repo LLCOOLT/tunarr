@@ -28,6 +28,7 @@ import {
 } from '../../util/search.ts';
 import { filterValues, flipMap } from '../../util/seq.ts';
 import type { SlotScheduleServiceRequest } from './RandomSlotSchedulerService.ts';
+import { eventSourceSlots } from './scheduleEvents.ts';
 import type {
   CustomShowContext,
   SlotSchedulerProgram,
@@ -57,16 +58,22 @@ export class SlotSchedulerHelper {
       programs = await this.programDB.getProgramsByIds(request.programIds);
     }
 
+    // Schedule events can air shows, smart collections and custom shows that
+    // no slot plays, so load theirs too.
+    const sourceSlots = [
+      ...request.schedule.slots,
+      ...eventSourceSlots(request.schedule.events),
+    ];
     const [
       customShowPrograms,
       fillerPrograms,
       showPrograms,
       smartCollectionPrograms,
     ] = await Promise.all([
-      this.materializeCustomShowPrograms(request.schedule.slots),
+      this.materializeCustomShowPrograms(sourceSlots),
       this.materializeFillerLists(request.schedule.slots),
-      this.materializeShows(request.schedule.slots),
-      this.materializeSmartCollections(request.schedule.slots),
+      this.materializeShows(sourceSlots),
+      this.materializeSmartCollections(sourceSlots),
     ]);
 
     const customShowContexts = reduce(

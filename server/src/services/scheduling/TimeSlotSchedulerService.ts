@@ -2,7 +2,12 @@ import { TimeSlotScheduleSchema } from '@tunarr/types/api';
 import dayjs from 'dayjs';
 import { inject, injectable } from 'inversify';
 import { z } from 'zod/v4';
+import { ProgramHolidayTermsService } from './ProgramHolidayTermsService.ts';
 import { ProgramWatchStateService } from './ProgramWatchStateService.ts';
+import {
+  scheduleNeedsHolidays,
+  scheduleNeedsWatchState,
+} from './scheduleExtras.ts';
 import { SlotSchedulerHelper } from './SlotSchedulerHelper.ts';
 import { SlotIteratorStateSchema } from './slotIteratorState.ts';
 import {
@@ -66,6 +71,8 @@ export class TimeSlotSchedulerService {
     private slotSchedulerHelper: SlotSchedulerHelper,
     @inject(ProgramWatchStateService)
     private watchStateService: ProgramWatchStateService,
+    @inject(ProgramHolidayTermsService)
+    private holidayTermsService: ProgramHolidayTermsService,
   ) {}
 
   async schedule(
@@ -91,9 +98,13 @@ export class TimeSlotSchedulerService {
         iteratorState: request.iteratorState,
         endTime:
           request.endTime !== undefined ? dayjs(request.endTime) : undefined,
-        watchedProgramIds:
-          request.schedule.rerunWeighting?.mode === 'unwatched'
-            ? await this.watchStateService.watchedProgramIds(slotPrograms)
+        watchedProgramIds: scheduleNeedsWatchState(request.schedule)
+          ? await this.watchStateService.watchedProgramIds(slotPrograms)
+          : undefined,
+        holidayTerms:
+          request.endTime !== undefined &&
+          scheduleNeedsHolidays(request.schedule)
+            ? await this.holidayTermsService.termsFor(slotPrograms)
             : undefined,
       },
     );
