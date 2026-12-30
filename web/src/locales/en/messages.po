@@ -857,6 +857,10 @@ msgstr "Assign Fillers to {0, plural, one {# Channel} other {# Channels}}"
 msgid "Assign to Channels"
 msgstr "Assign to Channels"
 
+#: src/components/settings/general/GeneralSettingsForm.tsx
+msgid "At each server start, Tunarr turns on Rebuild each cycle for slot schedules and turns channels programmed as a fixed list into rebuilding schedules, so new episodes and movies show up in the guide. Each channel is changed once; a converted list can be restored from its programming page."
+msgstr "At each server start, Tunarr turns on Rebuild each cycle for slot schedules and turns channels programmed as a fixed list into rebuilding schedules, so new episodes and movies show up in the guide. Each channel is changed once; a converted list can be restored from its programming page."
+
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
 msgid "At least one language is required"
@@ -1135,6 +1139,7 @@ msgid "Calculating Slots..."
 msgstr "Calculating Slots..."
 
 #: src/components/blueprints/BlueprintCreateDialog.tsx
+#: src/components/channel_config/ListConversionNotice.tsx
 #: src/components/channels/BulkAssignFillersDialog.tsx
 #: src/components/channels/BulkAssignFillersDialog.tsx
 #: src/components/channels/ChannelDeleteDialog.tsx
@@ -1287,6 +1292,7 @@ msgstr "Channel Transcode Config"
 #: src/components/channels/ChannelsView.tsx
 #: src/components/fillers/AssignFillerToChannelsDialog.tsx
 #: src/components/profiles/StreamSelectionProfilesTable.tsx
+#: src/components/settings/general/GeneralSettingsForm.tsx
 #: src/components/shell/CommandPaletteContainer.tsx
 #: src/components/shell/useShellNav.tsx
 #: src/hooks/useRouteName.ts
@@ -2362,6 +2368,10 @@ msgstr "Error querying Plex. Check console log and consider reporting a bug!"
 msgid "Error removing schedule. {message}"
 msgstr "Error removing schedule. {message}"
 
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Error restoring the program list. {message}"
+msgstr "Error restoring the program list. {message}"
+
 #: src/components/settings/media_source/EmbyServerEditDialog.tsx
 msgid "Error saving new Emby server. See browser console and server logs for details"
 msgstr "Error saving new Emby server. See browser console and server logs for details"
@@ -3341,6 +3351,10 @@ msgstr "M3U playlist"
 msgid "Main"
 msgstr "Main"
 
+#: src/components/settings/general/GeneralSettingsForm.tsx
+msgid "Make channels TV-style automatically"
+msgstr "Make channels TV-style automatically"
+
 #: src/components/programming_controls/AddReplicateModal.tsx
 msgid "Makes multiple copies of the schedule and plays them in sequence"
 msgstr "Makes multiple copies of the schedule and plays them in sequence"
@@ -3997,6 +4011,10 @@ msgstr "Order of programming within the slot"
 #: src/components/channel_config/ChannelProgrammingOrganizeOptions.tsx
 msgid "Organize"
 msgstr "Organize"
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Original program list restored"
+msgstr "Original program list restored"
 
 #: src/components/profiles/condition/types.ts
 msgid "Other Video"
@@ -4690,6 +4708,10 @@ msgstr "Reset to current date/time"
 msgid "Resolution"
 msgstr "Resolution"
 
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Restore"
+msgstr "Restore"
+
 #: src/components/channel_config/ChannelPropertiesEditor.tsx
 msgid "Restore default logo"
 msgstr "Restore default logo"
@@ -4698,6 +4720,14 @@ msgstr "Restore default logo"
 #: src/pages/settings/XmlTvSettingsPage.tsx
 msgid "Restore Default Settings"
 msgstr "Restore Default Settings"
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Restore the original program list"
+msgstr "Restore the original program list"
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Restore the original program list?"
+msgstr "Restore the original program list?"
 
 #: src/components/programming_controls/AddRestrictHoursModal.tsx
 msgid "Restrict Hours"
@@ -5581,6 +5611,10 @@ msgstr "The blueprints could not be loaded"
 msgid "The channel could not be created"
 msgstr "The channel could not be created"
 
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "The channel goes back to the exact program list it had before it was made TV-style, and its current schedule is replaced. Tunarr will not convert it again."
+msgstr "The channel goes back to the exact program list it had before it was made TV-style, and its current schedule is replaced. Tunarr will not convert it again."
+
 #: src/components/programming_controls/AddRestrictHoursModal.tsx
 msgid "The channel's regular programming between the specified hours. Flex time will fill up the remaining hours."
 msgstr "The channel's regular programming between the specified hours. Flex time will fill up the remaining hours."
@@ -6041,6 +6075,10 @@ msgstr "Tunarr runs various tasks, sometimes on a schedule, for background opera
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Tunarr scans enabled libraries in the background. Channels can only use programs that have been scanned by Tunarr."
 msgstr "Tunarr scans enabled libraries in the background. Channels can only use programs that have been scanned by Tunarr."
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Tunarr turned this channel's program list into a TV-style schedule on {convertedOn}, so new episodes and movies keep reaching it as your library grows."
+msgstr "Tunarr turned this channel's program list into a TV-style schedule on {convertedOn}, so new episodes and movies keep reaching it as your library grows."
 
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Tunarr uses FFmpeg 6.1 or newer to transcode streams."

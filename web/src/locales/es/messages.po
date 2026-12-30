@@ -857,6 +857,10 @@ msgstr ""
 msgid "Assign to Channels"
 msgstr ""
 
+#: src/components/settings/general/GeneralSettingsForm.tsx
+msgid "At each server start, Tunarr turns on Rebuild each cycle for slot schedules and turns channels programmed as a fixed list into rebuilding schedules, so new episodes and movies show up in the guide. Each channel is changed once; a converted list can be restored from its programming page."
+msgstr ""
+
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
 msgid "At least one language is required"
@@ -1135,6 +1139,7 @@ msgid "Calculating Slots..."
 msgstr ""
 
 #: src/components/blueprints/BlueprintCreateDialog.tsx
+#: src/components/channel_config/ListConversionNotice.tsx
 #: src/components/channels/BulkAssignFillersDialog.tsx
 #: src/components/channels/BulkAssignFillersDialog.tsx
 #: src/components/channels/ChannelDeleteDialog.tsx
@@ -1287,6 +1292,7 @@ msgstr ""
 #: src/components/channels/ChannelsView.tsx
 #: src/components/fillers/AssignFillerToChannelsDialog.tsx
 #: src/components/profiles/StreamSelectionProfilesTable.tsx
+#: src/components/settings/general/GeneralSettingsForm.tsx
 #: src/components/shell/CommandPaletteContainer.tsx
 #: src/components/shell/useShellNav.tsx
 #: src/hooks/useRouteName.ts
@@ -2362,6 +2368,10 @@ msgstr ""
 msgid "Error removing schedule. {message}"
 msgstr ""
 
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Error restoring the program list. {message}"
+msgstr ""
+
 #: src/components/settings/media_source/EmbyServerEditDialog.tsx
 msgid "Error saving new Emby server. See browser console and server logs for details"
 msgstr ""
@@ -3341,6 +3351,10 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
+#: src/components/settings/general/GeneralSettingsForm.tsx
+msgid "Make channels TV-style automatically"
+msgstr ""
+
 #: src/components/programming_controls/AddReplicateModal.tsx
 msgid "Makes multiple copies of the schedule and plays them in sequence"
 msgstr ""
@@ -3996,6 +4010,10 @@ msgstr ""
 
 #: src/components/channel_config/ChannelProgrammingOrganizeOptions.tsx
 msgid "Organize"
+msgstr ""
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Original program list restored"
 msgstr ""
 
 #: src/components/profiles/condition/types.ts
@@ -4688,6 +4706,10 @@ msgstr ""
 msgid "Resolution"
 msgstr ""
 
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Restore"
+msgstr ""
+
 #: src/components/channel_config/ChannelPropertiesEditor.tsx
 msgid "Restore default logo"
 msgstr ""
@@ -4695,6 +4717,14 @@ msgstr ""
 #: src/pages/settings/HdhrSettingsPage.tsx
 #: src/pages/settings/XmlTvSettingsPage.tsx
 msgid "Restore Default Settings"
+msgstr ""
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Restore the original program list"
+msgstr ""
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Restore the original program list?"
 msgstr ""
 
 #: src/components/programming_controls/AddRestrictHoursModal.tsx
@@ -5579,6 +5609,10 @@ msgstr ""
 msgid "The channel could not be created"
 msgstr ""
 
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "The channel goes back to the exact program list it had before it was made TV-style, and its current schedule is replaced. Tunarr will not convert it again."
+msgstr ""
+
 #: src/components/programming_controls/AddRestrictHoursModal.tsx
 msgid "The channel's regular programming between the specified hours. Flex time will fill up the remaining hours."
 msgstr ""
@@ -6038,6 +6072,10 @@ msgstr ""
 
 #: src/pages/welcome/WelcomePage.tsx
 msgid "Tunarr scans enabled libraries in the background. Channels can only use programs that have been scanned by Tunarr."
+msgstr ""
+
+#: src/components/channel_config/ListConversionNotice.tsx
+msgid "Tunarr turned this channel's program list into a TV-style schedule on {convertedOn}, so new episodes and movies keep reaching it as your library grows."
 msgstr ""
 
 #: src/pages/welcome/WelcomePage.tsx

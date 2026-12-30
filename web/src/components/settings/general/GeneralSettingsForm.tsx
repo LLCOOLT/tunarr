@@ -98,6 +98,7 @@ const getBaseFormValues = (
     : systemSettings.logging.logLevel,
   backup: systemSettings.backup,
   server: systemSettings.server,
+  autoTvStyleChannels: systemSettings.autoTvStyleChannels,
   logging: {
     ...systemSettings.logging,
     categoryLogLevel: {
@@ -202,6 +203,7 @@ export function GeneralSettingsForm({
       },
       backup: data.backup,
       server: data.server,
+      autoTvStyleChannels: data.autoTvStyleChannels,
     };
 
     updateSystemSettings.mutate(
@@ -339,6 +341,37 @@ export function GeneralSettingsForm({
           </Stack>
           <Stack gap={1}>
             <Typography variant="h6" sx={{ mb: 1 }}>
+              <Trans>Channels</Trans>
+            </Typography>
+            <FormControl>
+              <FormControlLabel
+                control={
+                  <Controller
+                    control={control}
+                    name="autoTvStyleChannels"
+                    render={({ field }) => (
+                      <Checkbox
+                        checked={field.value}
+                        onChange={(_, checked) => field.onChange(checked)}
+                      />
+                    )}
+                  />
+                }
+                label={t`Make channels TV-style automatically`}
+              />
+              <FormHelperText>
+                <Trans>
+                  At each server start, Tunarr turns on Rebuild each cycle for
+                  slot schedules and turns channels programmed as a fixed list
+                  into rebuilding schedules, so new episodes and movies show up
+                  in the guide. Each channel is changed once; a converted list
+                  can be restored from its programming page.
+                </Trans>
+              </FormHelperText>
+            </FormControl>
+          </Stack>
+          <Stack gap={1}>
+            <Typography variant="h6" sx={{ mb: 1 }}>
               <Trans>Logging</Trans>
             </Typography>
             <Grid container spacing={2}>
@@ -469,6 +502,7 @@ export type GeneralSettingsFormData = {
   logLevel: LogLevel | 'env';
   backup: BackupSettings;
   server: ServerSettings;
+  autoTvStyleChannels: boolean;
   logging: StrictOmit<LoggingSettings, 'categoryLogLevel'> & {
     categoryLogLevel?: Record<
       TupleToUnion<typeof LogCategories>,

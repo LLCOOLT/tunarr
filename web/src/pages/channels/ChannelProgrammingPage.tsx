@@ -11,6 +11,7 @@ import { useSnackbar } from 'notistack';
 import { useEffect, useState } from 'react';
 import { RouterLink } from '../../components/base/RouterLink.tsx';
 import { ChannelProgrammingConfig } from '../../components/channel_config/ChannelProgrammingConfig.tsx';
+import { ListConversionNotice } from '../../components/channel_config/ListConversionNotice.tsx';
 import UnsavedNavigationAlert from '../../components/settings/UnsavedNavigationAlert.tsx';
 import { resetLineup } from '../../store/channelEditor/actions.ts';
 import { useChannelEditor } from '../../store/selectors.ts';
@@ -96,6 +97,7 @@ export default function ChannelProgrammingPage() {
           </Trans>
         </Alert>
       )}
+      <ListConversionNotice channelId={channelId} />
       <DeleteConfirmationDialog
         open={confirmRemoveSchedule}
         title={t`Remove schedule?`}
