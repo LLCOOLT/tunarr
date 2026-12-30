@@ -5,7 +5,6 @@ import {
 import { globalOptions } from '@/globals.js';
 import type { ChannelLineupLock } from '@/services/ChannelLineupLock.js';
 import { GlobalScheduler } from '@/services/Scheduler.js';
-import { SlotCycleBoundaryService } from '@/services/scheduling/SlotCycleBoundaryService.js';
 import { TvStyleChannelService } from '@/services/scheduling/TvStyleChannelService.js';
 import {
   sanitizeProgrammingRequest,
