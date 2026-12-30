@@ -6246,10 +6246,40 @@ export type GetApiChannelsByIdScheduleResponses = {
             };
         };
         rebuildEachCycle?: boolean;
+        listConversion?: {
+            convertedAt: number;
+        };
     };
 };
 
 export type GetApiChannelsByIdScheduleResponse = GetApiChannelsByIdScheduleResponses[keyof GetApiChannelsByIdScheduleResponses];
+
+export type RestoreChannelListLineupData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/channels/{id}/restore-list-lineup';
+};
+
+export type RestoreChannelListLineupErrors = {
+    /**
+     * Default Response
+     */
+    404: {
+        error: string;
+    };
+};
+
+export type RestoreChannelListLineupError = RestoreChannelListLineupErrors[keyof RestoreChannelListLineupErrors];
+
+export type RestoreChannelListLineupResponses = {
+    /**
+     * Default Response
+     */
+    204: unknown;
+};
 
 export type GetChannelFallbacksData = {
     body?: never;
@@ -10589,6 +10619,7 @@ export type GetApiSystemSettingsResponses = {
                 snapshotIntervalHours: number;
             };
         };
+        autoTvStyleChannels: boolean;
         dataDirectory: string;
         searchServerAddress: string;
     };
@@ -10648,6 +10679,7 @@ export type PutApiSystemSettingsData = {
                 snapshotIntervalHours?: number;
             };
         };
+        autoTvStyleChannels?: boolean;
     };
     path?: never;
     query?: never;
@@ -10711,6 +10743,7 @@ export type PutApiSystemSettingsResponses = {
                 snapshotIntervalHours: number;
             };
         };
+        autoTvStyleChannels: boolean;
         dataDirectory: string;
         searchServerAddress: string;
     };
