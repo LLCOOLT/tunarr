@@ -9,6 +9,7 @@ import {
   Delete,
   Download,
   Edit,
+  LiveTv,
   PlaylistAdd,
   SettingsRemote,
 } from '@mui/icons-material';
@@ -399,6 +400,13 @@ export const ChannelsView = ({
               startIcon={<AutoFixHigh />}
             >
               <Trans>Auto Create</Trans>
+            </RouterButtonLink>
+            <RouterButtonLink
+              to="/channels/copy-cable"
+              variant="outlined"
+              startIcon={<LiveTv />}
+            >
+              <Trans>Copy a Cable Channel</Trans>
             </RouterButtonLink>
             <RouterButtonLink
               to="/channels/blueprints"

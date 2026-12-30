@@ -20078,6 +20078,1194 @@ export type GetChannelBlueprintResponses = {
 
 export type GetChannelBlueprintResponse = GetChannelBlueprintResponses[keyof GetChannelBlueprintResponses];
 
+export type GetGuideSourcesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/guide-sources';
+};
+
+export type GetGuideSourcesResponses = {
+    /**
+     * Default Response
+     */
+    200: Array<{
+        id: string;
+        name: string;
+        config: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: unknown;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours: number;
+        lastRefreshedAt: number | null;
+        lastRefreshError: string | null;
+        channelCount: number;
+        experimental: boolean;
+        createdAt: number;
+        updatedAt: number;
+    }>;
+};
+
+export type GetGuideSourcesResponse = GetGuideSourcesResponses[keyof GetGuideSourcesResponses];
+
+export type CreateGuideSourceData = {
+    body: {
+        name: string;
+        config: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: string;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours?: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/guide-sources';
+};
+
+export type CreateGuideSourceErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type CreateGuideSourceError = CreateGuideSourceErrors[keyof CreateGuideSourceErrors];
+
+export type CreateGuideSourceResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        id: string;
+        name: string;
+        config: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: unknown;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours: number;
+        lastRefreshedAt: number | null;
+        lastRefreshError: string | null;
+        channelCount: number;
+        experimental: boolean;
+        createdAt: number;
+        updatedAt: number;
+    };
+};
+
+export type CreateGuideSourceResponse = CreateGuideSourceResponses[keyof CreateGuideSourceResponses];
+
+export type GetPlexGuideLineupsData = {
+    body?: never;
+    path?: never;
+    query: {
+        mediaSourceId: string;
+        country: string;
+        postalCode: string;
+    };
+    url: '/api/guide-sources/plex/lineups';
+};
+
+export type GetPlexGuideLineupsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type GetPlexGuideLineupsError = GetPlexGuideLineupsErrors[keyof GetPlexGuideLineupsErrors];
+
+export type GetPlexGuideLineupsResponses = {
+    /**
+     * Default Response
+     */
+    200: Array<{
+        id: string;
+        title: string;
+        lineupType?: number;
+        location?: string;
+    }>;
+};
+
+export type GetPlexGuideLineupsResponse = GetPlexGuideLineupsResponses[keyof GetPlexGuideLineupsResponses];
+
+export type DeleteGuideSourceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-sources/{id}';
+};
+
+export type DeleteGuideSourceErrors = {
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+};
+
+export type DeleteGuideSourceError = DeleteGuideSourceErrors[keyof DeleteGuideSourceErrors];
+
+export type DeleteGuideSourceResponses = {
+    /**
+     * Default Response
+     */
+    204: unknown;
+};
+
+export type UpdateGuideSourceData = {
+    body?: {
+        name?: string;
+        config?: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: string;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours?: number;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-sources/{id}';
+};
+
+export type UpdateGuideSourceErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type UpdateGuideSourceError = UpdateGuideSourceErrors[keyof UpdateGuideSourceErrors];
+
+export type UpdateGuideSourceResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        id: string;
+        name: string;
+        config: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: unknown;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours: number;
+        lastRefreshedAt: number | null;
+        lastRefreshError: string | null;
+        channelCount: number;
+        experimental: boolean;
+        createdAt: number;
+        updatedAt: number;
+    };
+};
+
+export type UpdateGuideSourceResponse = UpdateGuideSourceResponses[keyof UpdateGuideSourceResponses];
+
+export type UploadGuideSourceFileData = {
+    body: {
+        fileName?: string;
+        contentBase64: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-sources/{id}/upload';
+};
+
+export type UploadGuideSourceFileErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type UploadGuideSourceFileError = UploadGuideSourceFileErrors[keyof UploadGuideSourceFileErrors];
+
+export type UploadGuideSourceFileResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        id: string;
+        name: string;
+        config: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: unknown;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours: number;
+        lastRefreshedAt: number | null;
+        lastRefreshError: string | null;
+        channelCount: number;
+        experimental: boolean;
+        createdAt: number;
+        updatedAt: number;
+    };
+};
+
+export type UploadGuideSourceFileResponse = UploadGuideSourceFileResponses[keyof UploadGuideSourceFileResponses];
+
+export type RefreshGuideSourceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-sources/{id}/refresh';
+};
+
+export type RefreshGuideSourceErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type RefreshGuideSourceError = RefreshGuideSourceErrors[keyof RefreshGuideSourceErrors];
+
+export type RefreshGuideSourceResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        id: string;
+        name: string;
+        config: {
+            type: 'xmltv';
+            url?: string;
+        } | {
+            type: 'plex';
+            mediaSourceId: string;
+            country: unknown;
+            postalCode: string;
+            lineupId: string;
+            lineupTitle?: string;
+        };
+        refreshHours: number;
+        lastRefreshedAt: number | null;
+        lastRefreshError: string | null;
+        channelCount: number;
+        experimental: boolean;
+        createdAt: number;
+        updatedAt: number;
+    };
+};
+
+export type RefreshGuideSourceResponse = RefreshGuideSourceResponses[keyof RefreshGuideSourceResponses];
+
+export type GetGuideSourceChannelsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        q?: string;
+    };
+    url: '/api/guide-sources/{id}/channels';
+};
+
+export type GetGuideSourceChannelsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type GetGuideSourceChannelsError = GetGuideSourceChannelsErrors[keyof GetGuideSourceChannelsErrors];
+
+export type GetGuideSourceChannelsResponses = {
+    /**
+     * Default Response
+     */
+    200: Array<{
+        id: string;
+        name: string;
+        number?: string;
+        callSign?: string;
+        icon?: string;
+        airingCount?: number;
+    }>;
+};
+
+export type GetGuideSourceChannelsResponse = GetGuideSourceChannelsResponses[keyof GetGuideSourceChannelsResponses];
+
+export type PreviewGuideMirrorData = {
+    body: {
+        sourceId: string;
+        sourceChannelId: string;
+        options?: {
+            keepInSync?: boolean;
+            timeBasis?: 'absolute' | 'listed';
+            exactEpisodes?: boolean;
+            fallback?: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            overrides?: {
+                [key: string]: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+            };
+        };
+    };
+    path?: never;
+    query?: never;
+    url: '/api/guide-mirrors/preview';
+};
+
+export type PreviewGuideMirrorErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type PreviewGuideMirrorError = PreviewGuideMirrorErrors[keyof PreviewGuideMirrorErrors];
+
+export type PreviewGuideMirrorResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        window: {
+            start: number;
+            end: number;
+        } | null;
+        airings: Array<{
+            start: number;
+            stop: number;
+            title: string;
+            subTitle?: string;
+            season?: number;
+            episode?: number;
+            titleKey: string;
+            pinnedLabel?: string;
+        }>;
+        titles: Array<{
+            key: string;
+            title: string;
+            isMovie: boolean;
+            airingCount: number;
+            categories: Array<string>;
+            autoMatch: {
+                target: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+                label: string;
+                year?: number;
+                confidence: number;
+                source: 'auto' | 'override' | 'fallback';
+            } | null;
+            resolved: {
+                target: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+                label: string;
+                year?: number;
+                confidence: number;
+                source: 'auto' | 'override' | 'fallback';
+            };
+            candidates: Array<{
+                target: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+                label: string;
+                year?: number;
+                confidence: number;
+                source: 'auto' | 'override' | 'fallback';
+            }>;
+        }>;
+        slots: Array<{
+            startTime: number;
+            durationMs: number;
+            label: string;
+            type: 'show' | 'custom-show' | 'smart-collection' | 'flex';
+            pinned: boolean;
+            filled: boolean;
+        }>;
+        filledDays: Array<number>;
+        unmatchedCount: number;
+        suggestedFallback: {
+            target: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'movie';
+                programId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            label: string;
+            year?: number;
+            confidence: number;
+            source: 'auto' | 'override' | 'fallback';
+        } | null;
+    };
+};
+
+export type PreviewGuideMirrorResponse = PreviewGuideMirrorResponses[keyof PreviewGuideMirrorResponses];
+
+export type GetGuideMirrorsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/guide-mirrors';
+};
+
+export type GetGuideMirrorsResponses = {
+    /**
+     * Default Response
+     */
+    200: Array<{
+        id: string;
+        channelId: string;
+        sourceId: string;
+        sourceName?: string;
+        sourceChannelId: string;
+        sourceChannelName: string;
+        options: {
+            keepInSync: boolean;
+            timeBasis: 'absolute' | 'listed';
+            exactEpisodes: boolean;
+            fallback: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            overrides: {
+                [key: string]: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+            };
+        };
+        lastSyncedAt: number | null;
+        lastSyncError: string | null;
+        createdAt: number;
+        updatedAt: number;
+    }>;
+};
+
+export type GetGuideMirrorsResponse = GetGuideMirrorsResponses[keyof GetGuideMirrorsResponses];
+
+export type CreateGuideMirrorData = {
+    body: {
+        sourceId: string;
+        sourceChannelId: string;
+        options?: {
+            keepInSync?: boolean;
+            timeBasis?: 'absolute' | 'listed';
+            exactEpisodes?: boolean;
+            fallback?: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            overrides?: {
+                [key: string]: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+            };
+        };
+        channel: {
+            name: string;
+            number?: number;
+            icon?: string;
+            groupTitle?: string;
+        };
+    };
+    path?: never;
+    query?: never;
+    url: '/api/guide-mirrors';
+};
+
+export type CreateGuideMirrorErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type CreateGuideMirrorError = CreateGuideMirrorErrors[keyof CreateGuideMirrorErrors];
+
+export type CreateGuideMirrorResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        channel: {
+            disableFillerOverlay: boolean;
+            duration: number;
+            fallback?: Array<{
+                artistName?: string;
+                albumName?: string;
+                channel?: string;
+                customOrder?: number;
+                customShowId?: string;
+                customShowName?: string;
+                date?: string;
+                duration: number;
+                episode?: number;
+                episodeIcon?: string;
+                file?: string;
+                id: string;
+                icon?: string;
+                key?: string;
+                plexFile?: string;
+                rating?: string;
+                externalKey?: string;
+                season?: number;
+                seasonIcon?: string;
+                serverKey?: string;
+                showIcon?: string;
+                showTitle?: string;
+                sourceType: 'plex' | 'jellyfin' | 'emby' | 'local';
+                summary?: string;
+                title?: string;
+                type: 'movie' | 'episode' | 'track' | 'redirect' | 'custom' | 'flex';
+                year?: number;
+            }>;
+            fillerCollections?: Array<{
+                id: string;
+                weight: number;
+                cooldownSeconds: number;
+            }>;
+            fillerRepeatCooldown?: number;
+            groupTitle: string;
+            guideFlexTitle?: string;
+            guideMinimumDuration: number;
+            icon: {
+                path: string;
+                width: number;
+                duration: number;
+                position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+                useDefaultIconFallback?: boolean;
+            };
+            id: string;
+            name: string;
+            number: number;
+            offline: {
+                picture?: string;
+                soundtrack?: string;
+                mode: 'pic' | 'clip';
+            };
+            startTime: number;
+            stealth: boolean;
+            transcoding?: {
+                targetResolution?: {
+                    widthPx: number;
+                    heightPx: number;
+                };
+                videoBitrate?: number;
+                videoBufferSize?: number;
+            };
+            watermark?: {
+                url?: string;
+                enabled: boolean;
+                position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+                width: number;
+                verticalMargin: number;
+                horizontalMargin: number;
+                duration: number;
+                fixedSize?: boolean;
+                animated?: boolean;
+                opacity: number;
+                fadeConfig?: Array<{
+                    programType?: 'movie' | 'episode' | 'track' | 'music_video' | 'other_video';
+                    periodMins: number;
+                    leadingEdge?: boolean;
+                }>;
+            };
+            onDemand: {
+                enabled: boolean;
+            };
+            programCount: number;
+            streamMode: 'hls' | 'hls_slower' | 'mpegts' | 'hls_direct' | 'hls_direct_v2';
+            transcodeConfigId: string;
+            sessions?: Array<{
+                type: 'hls' | 'hls_slower' | 'mpegts' | 'hls_direct' | 'hls_direct_v2' | 'etv_next' | 'hls_concat' | 'hls_slower_concat' | 'mpegts_concat' | 'hls_direct_concat' | 'hls_direct_v2_concat' | 'etv_next_concat';
+                state: string;
+                numConnections: number;
+                connections: Array<{
+                    ip: string;
+                    userAgent?: string;
+                    lastHeartbeat?: number;
+                    lastHeartbeatStr?: string;
+                }>;
+            }>;
+            subtitlesEnabled: boolean;
+            useEtvNext: boolean;
+            subtitlePreferences?: Array<{
+                langugeCode: string;
+                priority: number;
+                allowImageBased: boolean;
+                allowExternal: boolean;
+                filter: 'none' | 'forced' | 'default' | 'any';
+            }>;
+            streamSelectionProfileId: string | null;
+        };
+        mirror: {
+            id: string;
+            channelId: string;
+            sourceId: string;
+            sourceName?: string;
+            sourceChannelId: string;
+            sourceChannelName: string;
+            options: {
+                keepInSync: boolean;
+                timeBasis: 'absolute' | 'listed';
+                exactEpisodes: boolean;
+                fallback: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+                overrides: {
+                    [key: string]: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'movie';
+                        programId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'flex';
+                    };
+                };
+            };
+            lastSyncedAt: number | null;
+            lastSyncError: string | null;
+            createdAt: number;
+            updatedAt: number;
+        };
+    };
+};
+
+export type CreateGuideMirrorResponse = CreateGuideMirrorResponses[keyof CreateGuideMirrorResponses];
+
+export type GetChannelGuideMirrorData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/channels/{id}/guide-mirror';
+};
+
+export type GetChannelGuideMirrorResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        id: string;
+        channelId: string;
+        sourceId: string;
+        sourceName?: string;
+        sourceChannelId: string;
+        sourceChannelName: string;
+        options: {
+            keepInSync: boolean;
+            timeBasis: 'absolute' | 'listed';
+            exactEpisodes: boolean;
+            fallback: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            overrides: {
+                [key: string]: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+            };
+        };
+        lastSyncedAt: number | null;
+        lastSyncError: string | null;
+        createdAt: number;
+        updatedAt: number;
+    } | null;
+};
+
+export type GetChannelGuideMirrorResponse = GetChannelGuideMirrorResponses[keyof GetChannelGuideMirrorResponses];
+
+export type DeleteGuideMirrorData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-mirrors/{id}';
+};
+
+export type DeleteGuideMirrorErrors = {
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+};
+
+export type DeleteGuideMirrorError = DeleteGuideMirrorErrors[keyof DeleteGuideMirrorErrors];
+
+export type DeleteGuideMirrorResponses = {
+    /**
+     * Default Response
+     */
+    204: unknown;
+};
+
+export type UpdateGuideMirrorData = {
+    body: {
+        options: {
+            keepInSync?: boolean;
+            timeBasis?: 'absolute' | 'listed';
+            exactEpisodes?: boolean;
+            fallback?: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            overrides?: {
+                [key: string]: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+            };
+        };
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-mirrors/{id}';
+};
+
+export type UpdateGuideMirrorErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type UpdateGuideMirrorError = UpdateGuideMirrorErrors[keyof UpdateGuideMirrorErrors];
+
+export type UpdateGuideMirrorResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        id: string;
+        channelId: string;
+        sourceId: string;
+        sourceName?: string;
+        sourceChannelId: string;
+        sourceChannelName: string;
+        options: {
+            keepInSync: boolean;
+            timeBasis: 'absolute' | 'listed';
+            exactEpisodes: boolean;
+            fallback: {
+                type: 'show';
+                showId: string;
+            } | {
+                type: 'custom-show';
+                customShowId: string;
+            } | {
+                type: 'smart-collection';
+                smartCollectionId: string;
+            } | {
+                type: 'flex';
+            };
+            overrides: {
+                [key: string]: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'movie';
+                    programId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'flex';
+                };
+            };
+        };
+        lastSyncedAt: number | null;
+        lastSyncError: string | null;
+        createdAt: number;
+        updatedAt: number;
+    };
+};
+
+export type UpdateGuideMirrorResponse = UpdateGuideMirrorResponses[keyof UpdateGuideMirrorResponses];
+
+export type ResyncGuideMirrorData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/guide-mirrors/{id}/resync';
+};
+
+export type ResyncGuideMirrorErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        message: string;
+    };
+};
+
+export type ResyncGuideMirrorError = ResyncGuideMirrorErrors[keyof ResyncGuideMirrorErrors];
+
+export type ResyncGuideMirrorResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        slotCount: number;
+        pinnedCount: number;
+        unmatchedCount: number;
+    };
+};
+
+export type ResyncGuideMirrorResponse = ResyncGuideMirrorResponses[keyof ResyncGuideMirrorResponses];
+
 export type GetApiVersionData = {
     body?: never;
     path?: never;

@@ -84,6 +84,7 @@ import {
 import { ProgramVersion, ProgramVersionRelations } from './ProgramVersion.ts';
 import { SmartCollection } from './SmartCollection.ts';
 import { ChannelBlueprint } from './ChannelBlueprint.ts';
+import { GuideMirror, GuideSource } from './GuideMirror.ts';
 import { Studio, StudioEntity, StudioRelations } from './Studio.ts';
 import {
   Tag,
@@ -148,6 +149,8 @@ export const schema = {
   programSubtitlesRelations: ProgramSubtitlesRelations,
   smartCollection: SmartCollection,
   channelBlueprint: ChannelBlueprint,
+  guideSource: GuideSource,
+  guideMirror: GuideMirror,
   credit: Credit,
   creditRelations: CreditRelations,
   genre: Genre,

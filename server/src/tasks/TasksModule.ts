@@ -29,6 +29,7 @@ import type {
   UpdatePlexPlayStatusScheduleRequest,
 } from './plex/UpdatePlexPlayStatusTask.ts';
 import { UpdatePlexPlayStatusScheduledTask } from './plex/UpdatePlexPlayStatusTask.ts';
+import { GuideSourceRefreshTask } from './GuideSourceRefreshTask.ts';
 import { RefreshMediaSourceLibraryTask } from './RefreshMediaSourceLibraryTask.ts';
 import { RemoveDanglingProgramsFromSearchTask } from './RemoveDanglingProgramsFromSearchTask.ts';
 import { RollLogFileTask } from './RollLogFileTask.ts';
@@ -53,6 +54,9 @@ const TasksModule = new ContainerModule(({ bind }) => {
 
   bind(SlotCycleBoundaryTask).toSelf();
   bindAutoFactory(bind, SlotCycleBoundaryTask.KEY, SlotCycleBoundaryTask);
+
+  bind(GuideSourceRefreshTask).toSelf();
+  bindAutoFactory(bind, GuideSourceRefreshTask.KEY, GuideSourceRefreshTask);
 
   bind(SyncCollectionsTask).toSelf();
   bindAutoFactory(bind, SyncCollectionsTask.KEY, SyncCollectionsTask);

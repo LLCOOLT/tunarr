@@ -1,0 +1,26 @@
+{
+  "MediaContainer": {
+    "size": 4,
+    "identifier": "tv.plex.providers.epg.cloud",
+    "Channel": [
+      {
+        "title": "AMC",
+        "callSign": "AMC",
+        "channelVcn": "47",
+        "identifier": "5e20b730f2f8d5003d739e10",
+        "key": "5e20b730f2f8d5003d739e10",
+        "hd": true,
+        "thumb": "https://provider-static.plex.tv/epg/images/ott_channels/logos/amc.png"
+      },
+      {
+        "title": "WNBCDT (WNBC-DT)",
+        "callSign": "WNBCDT",
+        "channelVcn": 4,
+        "identifier": "5e20b730f2f8d5003d739e22",
+        "gridKey": "5e20b730f2f8d5003d739e22-grid"
+      },
+      { "callSign": "NOTITLE", "identifier": "5e20b730f2f8d5003d739e33" },
+      { "title": "No key at all" }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "MediaContainer": {
+    "size": 3,
+    "identifier": "tv.plex.providers.epg.cloud",
+    "uuid": "lineups-for-10001",
+    "Lineup": [
+      {
+        "uuid": "lineup://tv.plex.providers.epg.cloud/5e20b730f2f8d5003d739db7-5e20b730f2f8d5003d739dc2#Spectrum%20-%20Manhattan",
+        "type": "lineup",
+        "title": "Spectrum - Manhattan",
+        "lineupType": 1,
+        "location": "New York"
+      },
+      {
+        "uuid": "lineup://tv.plex.providers.epg.cloud/5e20b730f2f8d5003d739db7-OTA#Local%20Broadcast",
+        "type": "lineup",
+        "title": "Local Broadcast Listings",
+        "lineupType": 0
+      },
+      { "title": "No uuid, skipped", "lineupType": 2 }
+    ]
+  }
+}

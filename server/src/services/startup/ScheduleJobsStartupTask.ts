@@ -3,6 +3,7 @@ import { filter, flatten, forEach, values } from 'lodash-es';
 import { container } from '../../container.ts';
 import type { ISettingsDB } from '../../db/interfaces/ISettingsDB.ts';
 import { CleanupSessionsTask } from '../../tasks/CleanupSessionsTask.ts';
+import { GuideSourceRefreshTask } from '../../tasks/GuideSourceRefreshTask.ts';
 import { OnDemandChannelStateTask } from '../../tasks/OnDemandChannelStateTask.ts';
 import { RefreshMediaSourceLibraryTask } from '../../tasks/RefreshMediaSourceLibraryTask.ts';
 import { ScanLibrariesTask } from '../../tasks/ScanLibrariesTask.ts';
@@ -82,6 +83,16 @@ export class ScheduleJobsStartupTask extends SimpleStartupTask {
         // The startup run is the catch-up pass for channels whose cycles all
         // aired while the server was down.
         { runAtStartup: true },
+      ),
+    );
+
+    GlobalScheduler.scheduleTask(
+      GuideSourceRefreshTask.ID,
+      new ScheduledTask(
+        GuideSourceRefreshTask,
+        hoursCrontab(1),
+        container.get<() => GuideSourceRefreshTask>(GuideSourceRefreshTask.KEY),
+        undefined,
       ),
     );
 

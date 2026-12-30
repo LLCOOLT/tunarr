@@ -54,6 +54,10 @@ _Avoid_: lineup, schedule
 A versioned, shareable channel recipe: roles with content rules (search DSL queries, never library or program ids), a schedule skeleton over those roles, and channel defaults. Creating a channel from one runs the auto-channel machinery. A built-in blueprint is a preset with its content filled in (`plans/channel-blueprints.md`).
 _Avoid_: template (infinite schedules' shareable templates are a separate, planned feature), preset (a built-in starting point in code)
 
+**Guide mirror**:
+The link between a Tunarr channel and one channel of a **guide source** (XMLTV listings, or Plex's guide, experimental), with the user's per-title remaps, fallback and options. The mirror compiles the source channel's listings into a weekly time-slot **Schedule** that rebuilds each cycle, and rebuilds it when the source refreshes (`plans/cable-channel-mirrors.md`). The UI calls it "Copy a cable channel".
+_Avoid_: EPG (Tunarr's own XMLTV output), clone (copies a Tunarr channel)
+
 **Program lookup**:
 A `Record<id, ContentProgram>` cache used to materialize condensed program references into full content programs. Lives outside the **Lineup** and is passed into materialization.
 _Avoid_: program map, content map
