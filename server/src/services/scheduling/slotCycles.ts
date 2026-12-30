@@ -149,12 +149,16 @@ async function buildFrom(
 
 /**
  * Fresh cycles starting at `start`, built ahead past the horizon.
+ *
+ * `firstSnapshot` seeds the first cycle's scheduler state. Without it the
+ * first cycle starts every iterator at its beginning.
  */
 export function initializeCycles(
   start: number,
   opts: CycleOptions,
+  firstSnapshot?: CycleSnapshot,
 ): Promise<CycleState> {
-  return buildFrom(start, undefined, opts);
+  return buildFrom(start, firstSnapshot, opts);
 }
 
 /**

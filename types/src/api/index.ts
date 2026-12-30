@@ -315,6 +315,7 @@ export const UpdateSystemSettingsRequestSchema = z.object({
     .optional(),
   backup: BackupSettingsSchema.optional(),
   server: ServerSettingsSchema.optional(),
+  autoTvStyleChannels: z.boolean().optional(),
 });
 
 export type UpdateSystemSettingsRequest = z.infer<

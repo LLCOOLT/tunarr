@@ -160,6 +160,7 @@ export const defaultSettings = (dbBasePath: string): SettingsFile => ({
       logRollConfig: defaultLogRollConfig(),
     },
     server: DefaultServerSettings,
+    autoTvStyleChannels: true,
   },
   featureFlags: FeatureFlagsSchema.parse({}),
   pendingOperations: PendingOperationsSchema.parse({}),

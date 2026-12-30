@@ -218,7 +218,9 @@ export interface IChannelDB {
 }
 export type UpdateChannelLineupRequest = MarkOptional<
   MarkNullable<
-    Omit<Lineup, 'lastUpdated'>,
+    // `tvStyle` is written only through updateLineupConfig, by the TV-style
+    // upgrade passes, so an ordinary save can never drop it.
+    Omit<Lineup, 'lastUpdated' | 'tvStyle'>,
     | 'schedule'
     | 'scheduleSeed'
     | 'rebuildEachCycle'

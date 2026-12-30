@@ -48,6 +48,7 @@ import {
 import { TimeSlotSchedulerService } from './services/scheduling/TimeSlotSchedulerService.ts';
 import { SearchParser } from './services/search/SearchParser.ts';
 import { ChannelLineupMigratorStartupTask } from './services/startup/ChannelLineupMigratorStartupTask.ts';
+import { TvStyleChannelsStartupTask } from './services/startup/TvStyleChannelsStartupTask.ts';
 import { ClearM3uCacheStartupTask } from './services/startup/ClearM3uCacheStartupTask.ts';
 import { ClearStreamDirectoriesStartupTask } from './services/startup/ClearStreamDirectoriesStartupTask.ts';
 import { GenerateGuideStartupTask } from './services/startup/GenerateGuideStartupTask.ts';
@@ -162,6 +163,7 @@ const RootModule = new ContainerModule(({ bind }) => {
   bind(KEYS.StartupTask)
     .to(ChannelLineupMigratorStartupTask)
     .inSingletonScope();
+  bind(KEYS.StartupTask).to(TvStyleChannelsStartupTask).inSingletonScope();
   bind(KEYS.StartupTask).to(SeedFfmpegInfoCache).inSingletonScope();
   bind(KEYS.StartupTask).to(ScheduleJobsStartupTask).inSingletonScope();
   bind(KEYS.StartupTask).to(FixerRunner).inSingletonScope();

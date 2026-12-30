@@ -107,6 +107,33 @@ export const LineupCycleSchema = z.object({
 
 export type LineupCycle = z.infer<typeof LineupCycleSchema>;
 
+// What the "Make channels TV-style automatically" upgrade passes did to this
+// channel. Each pass runs once per channel, so a later choice the user makes
+// (turning Rebuild each cycle off, restoring the original program list) is
+// never overridden on the next start. See plans/tv-style-channels.md.
+export const TvStyleUpgradeSchema = z.object({
+  // When the slot pass looked at this slot channel and turned Rebuild each
+  // cycle on, or found it already on.
+  slotRebuildCheckedAt: z.number().optional(),
+  // The conversion of a manual program list into a rebuilding random-slot
+  // schedule.
+  listConversion: z
+    .object({
+      convertedAt: z.number(),
+      // File name of the backup under `backups/list-lineups/`.
+      backupFile: z.string(),
+      // The custom show created for the list's movies and other standalone
+      // programs, if there were any.
+      customShowId: z.string().optional(),
+      restoredAt: z.number().optional(),
+    })
+    .optional(),
+  // Set by a restore: the manual list stays a manual list from then on.
+  neverConvert: z.boolean().optional(),
+});
+
+export type TvStyleUpgrade = z.infer<typeof TvStyleUpgradeSchema>;
+
 export const CurrentLineupSchemaVersion = 7;
 
 export const LineupSchema = z.object({
@@ -169,6 +196,10 @@ export const LineupSchema = z.object({
 
   // End state of the last built cycle, which the next one starts from.
   nextCycleSnapshot: CycleSnapshotSchema.optional(),
+
+  // Missing reads as "never touched by the TV-style upgrade passes". Only
+  // those passes and the restore endpoint write it; every other save keeps it.
+  tvStyle: TvStyleUpgradeSchema.optional(),
 });
 
 export type Lineup = z.infer<typeof LineupSchema>;

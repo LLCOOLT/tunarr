@@ -254,6 +254,10 @@ export const systemApiRouter: RouterPluginAsyncCallback = async (
           system.server = server;
         });
 
+        ifDefined(req.body.autoTvStyleChannels, (autoTvStyleChannels) => {
+          system.autoTvStyleChannels = autoTvStyleChannels;
+        });
+
         ifDefined(req.body.logging?.logRollConfig, (logging) => {
           system.logging.logRollConfig = logging;
         });

@@ -6,6 +6,7 @@ import { globalOptions } from '@/globals.js';
 import type { ChannelLineupLock } from '@/services/ChannelLineupLock.js';
 import { GlobalScheduler } from '@/services/Scheduler.js';
 import { SlotCycleBoundaryService } from '@/services/scheduling/SlotCycleBoundaryService.js';
+import { TvStyleChannelService } from '@/services/scheduling/TvStyleChannelService.js';
 import { validateSlotGroups } from '@/services/scheduling/slotGroupValidator.js';
 import type { UpdateXmlTvTaskRequest } from '@/tasks/UpdateXmlTvTask.js';
 import { UpdateXmlTvTask } from '@/tasks/UpdateXmlTvTask.js';
@@ -800,6 +801,51 @@ export const channelsApi: RouterPluginAsyncCallback = async (fastify) => {
     },
   );
 
+  fastify.post(
+    '/channels/:id/restore-list-lineup',
+    {
+      schema: {
+        params: BasicIdParamSchema,
+        operationId: 'RestoreChannelListLineup',
+        description:
+          'Puts back the program list a channel had before Tunarr converted it into a TV-style schedule, and keeps Tunarr from converting it again. Programs deleted since then air as flex of the same length.',
+        tags: ['Channels', 'Scheduling'],
+        response: {
+          204: z.void(),
+          404: z.object({ error: z.string() }),
+        },
+      },
+    },
+    async (req, res) => {
+      const outcome = await container
+        .get(TvStyleChannelService)
+        .restoreListLineup(req.params.id);
+
+      switch (outcome) {
+        case 'missing':
+          return res.status(404).send({ error: 'Channel not found' });
+        case 'no-backup':
+          return res.status(404).send({
+            error: 'This channel has no converted program list to restore',
+          });
+        case 'restored':
+          break;
+      }
+
+      try {
+        GlobalScheduler.getScheduledJob(UpdateXmlTvTask.ID)
+          .runNow(true, {
+            channelId: req.params.id,
+          } satisfies UpdateXmlTvTaskRequest)
+          .catch((err) => logger.error(err, 'Error regenerating guide'));
+      } catch (e) {
+        logger.error(e, 'Unable to update guide after restoring a lineup');
+      }
+
+      return res.status(204).send();
+    },
+  );
+
   fastify.get(
     '/channels/:id/fallbacks',
     {
@@ -1119,6 +1165,13 @@ export const channelsApi: RouterPluginAsyncCallback = async (fastify) => {
             schedule: MaterializedSchedule.optional(),
             // Whether the slot schedule is rebuilt at every cycle boundary.
             rebuildEachCycle: z.boolean().optional(),
+            // Set when Tunarr converted the channel's program list into this
+            // schedule and the original list can still be restored.
+            listConversion: z
+              .object({
+                convertedAt: z.number(),
+              })
+              .optional(),
           }),
         },
       },
@@ -1130,14 +1183,28 @@ export const channelsApi: RouterPluginAsyncCallback = async (fastify) => {
           channelId: req.params.id,
         });
 
-      if (!result) {
+      if (
+        !result &&
+        !(await req.serverCtx.channelDB.channelExists(req.params.id))
+      ) {
         return res.send();
       }
 
       const lineup = await req.serverCtx.channelDB.loadLineup(req.params.id);
+      const conversion = lineup.tvStyle?.listConversion;
+      const listConversion =
+        conversion && conversion.restoredAt === undefined
+          ? { convertedAt: conversion.convertedAt }
+          : undefined;
+
+      if (!result) {
+        return listConversion ? res.send({ listConversion }) : res.send();
+      }
+
       return res.serializer(JSON.stringify).send({
         schedule: result,
         rebuildEachCycle: lineup.rebuildEachCycle ?? false,
+        listConversion,
       });
     },
   );

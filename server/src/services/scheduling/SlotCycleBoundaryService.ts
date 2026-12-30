@@ -1,7 +1,11 @@
 import { bindingScopeValues, inject, injectable, unmanaged } from 'inversify';
 import { uniq } from 'lodash-es';
 import { BuildSlotCycleCommand } from '../../commands/BuildSlotCycleCommand.ts';
-import type { Lineup, LineupItem } from '../../db/derived_types/Lineup.ts';
+import type {
+  CycleSnapshot,
+  Lineup,
+  LineupItem,
+} from '../../db/derived_types/Lineup.ts';
 import { isContentItem } from '../../db/derived_types/Lineup.ts';
 import type { IChannelDB } from '../../db/interfaces/IChannelDB.ts';
 import type { ISettingsDB } from '../../db/interfaces/ISettingsDB.ts';
@@ -93,8 +97,16 @@ export class SlotCycleBoundaryService {
   /**
    * Restarts the channel on a fresh schedule. Used by a slot save, which
    * resets the seed and clears the cycles that came from the old schedule.
+   *
+   * `firstSnapshot` seeds where the first cycle's iterators start, which the
+   * TV-style list conversion uses to continue each show where the old list
+   * was. Without it every iterator starts from the beginning.
    */
-  async initializeChannel(channelId: string, now: number = Date.now()) {
+  async initializeChannel(
+    channelId: string,
+    now: number = Date.now(),
+    firstSnapshot?: CycleSnapshot,
+  ) {
     await this.lineupLock.run(channelId, async () => {
       const loaded = await this.loadRebuildingChannel(channelId);
       if (!loaded) {
@@ -105,6 +117,7 @@ export class SlotCycleBoundaryService {
       const built = await initializeCycles(
         cycleStartTime(schedule, now),
         this.cycleOptions(channelId, lineup, now),
+        firstSnapshot,
       );
 
       await this.persist(channelId, state, built);

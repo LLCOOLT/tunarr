@@ -81,6 +81,10 @@ export const SystemSettingsSchema = z.object({
   backup: BackupSettingsSchema,
   logging: LoggingSettingsSchema,
   server: ServerSettingsSchema.default(DefaultServerSettings),
+  // "Make channels TV-style automatically". While on, each server start turns
+  // Rebuild each cycle on for slot channels and converts manual program lists
+  // into rebuilding random-slot schedules, once per channel.
+  autoTvStyleChannels: z.boolean().default(true),
 });
 
 export type SystemSettings = z.infer<typeof SystemSettingsSchema>;
