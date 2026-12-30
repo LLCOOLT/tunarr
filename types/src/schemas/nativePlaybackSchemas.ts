@@ -38,6 +38,8 @@ export const NativePlaybackContentItemSchema =
     // This airing is the program's premiere on the channel: a new episode
     // placed by the schedule's premieres setting.
     isPremiere: z.boolean().optional(),
+    // The schedule event (marathon, block, ...) this airing belongs to.
+    eventName: z.string().optional(),
   });
 
 export const NativePlaybackFlexItemSchema = NativePlaybackTimingSchema.extend({

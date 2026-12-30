@@ -16,6 +16,8 @@ const BaseGuideProgramSchema = z.object({
   timeRemaining: z.number().optional(),
   // A new episode's premiere airing (the schedule's premieres setting).
   isPremiere: z.boolean().optional(),
+  // The schedule event (marathon, block, ...) this airing belongs to.
+  eventName: z.string().optional(),
 });
 
 export const ContentGuideProgramSchema = ContentProgramSchema.required({

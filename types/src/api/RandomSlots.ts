@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { PremiereConfigSchema, RerunWeightingSchema } from './CycleFeatures.js';
+import { ScheduleEventSchema } from './ScheduleEvents.js';
+import { SeasonalProgrammingSchema } from './SeasonalProgramming.js';
 import { ChannelSchema } from '../schemas/channelSchema.js';
 import { CustomShowSchema } from '../schemas/customShowsSchema.js';
 import { FillerListSchema } from '../schemas/fillerSchema.js';
@@ -189,6 +191,8 @@ export const RandomSlotScheduleSchema = z.object({
   lockWeights: z.boolean().default(false),
   premieres: PremiereConfigSchema.optional(),
   rerunWeighting: RerunWeightingSchema.optional(),
+  seasonal: SeasonalProgrammingSchema.optional(),
+  events: z.array(ScheduleEventSchema).optional(),
 });
 
 // Request-only validation. RandomSlotScheduleSchema also parses lineups already

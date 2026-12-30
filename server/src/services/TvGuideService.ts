@@ -1319,6 +1319,9 @@ export class TVGuideService {
       ...(isContentItem(guideItem.lineupItem) && guideItem.lineupItem.premiere
         ? { isPremiere: true }
         : {}),
+      ...(isContentItem(guideItem.lineupItem) && guideItem.lineupItem.event
+        ? { eventName: guideItem.lineupItem.event.name }
+        : {}),
     } as const;
 
     if (isNull(materializedItem)) {
@@ -1433,6 +1436,14 @@ export class TVGuideService {
             type: 'program',
             program: backingProgram,
             ...(content.premiere ? { isPremiere: true } : {}),
+            ...(content.event
+              ? {
+                  event: {
+                    name: content.event.name,
+                    guideCategory: content.event.guideCategory ?? true,
+                  },
+                }
+              : {}),
           };
         }
 

@@ -5,6 +5,7 @@ import {
   ProgramsSlotScheduleRequest,
 } from '../services/scheduling/RandomSlotSchedulerService.ts';
 import { PlacedPremiereSchema } from '../services/scheduling/premieres.ts';
+import { EventAiringSchema } from '../services/scheduling/scheduleEvents.ts';
 import { SlotIteratorStateSchema } from '../services/scheduling/slotIteratorState.ts';
 import {
   ChannelTimeSlotScheduleRequest,
@@ -86,6 +87,7 @@ export const WorkerTimeSlotScheduleReply = z.object({
     ...TimeSlotScheduleResult.shape,
     iteratorState: SlotIteratorStateSchema,
     premieres: PlacedPremiereSchema.array().optional(),
+    eventAirings: EventAiringSchema.array().optional(),
   }),
 });
 
@@ -99,6 +101,7 @@ const WorkerSlotScheduleReply = z.object({
     ...SlotScheduleResult.shape,
     iteratorState: SlotIteratorStateSchema,
     premieres: PlacedPremiereSchema.array().optional(),
+    eventAirings: EventAiringSchema.array().optional(),
   }),
 });
 

@@ -221,6 +221,24 @@ describe('mapLineupItemToPlaybackItem', () => {
     expect(rerun.type === 'content' && 'isPremiere' in rerun).toBe(false);
   });
 
+  test("an event airing carries the event's name", () => {
+    const event = mapLineupItemToPlaybackItem(
+      makeProgramItem({}, { eventName: 'Saturday Movie Night' }),
+      baseUrl,
+      channelId,
+    );
+    expect(event.type === 'content' && event.eventName).toBe(
+      'Saturday Movie Night',
+    );
+
+    const regular = mapLineupItemToPlaybackItem(
+      makeProgramItem(),
+      baseUrl,
+      channelId,
+    );
+    expect(regular.type === 'content' && 'eventName' in regular).toBe(false);
+  });
+
   test('content item carries the program duration', () => {
     const item = makeProgramItem({ duration: 42 * 60 * 1000 });
 

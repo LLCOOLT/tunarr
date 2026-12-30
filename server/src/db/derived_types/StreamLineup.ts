@@ -112,6 +112,8 @@ export type ProgramStreamLineupItem = BaseContentBackedStreamLineupItem & {
   customShowId?: string;
   // A new episode's premiere airing, from the lineup item.
   isPremiere?: boolean;
+  // The schedule event this airing belongs to, from the lineup item.
+  eventName?: string;
 };
 
 export type RedirectStreamLineupItem = BaseStreamLineupItem & {

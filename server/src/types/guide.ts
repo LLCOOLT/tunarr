@@ -5,6 +5,8 @@ export type ProgramGuideItem = {
   program: ProgramWithRelationsOrm;
   // A new episode's premiere airing, from the lineup item.
   isPremiere?: boolean;
+  // The schedule event this airing belongs to, from the lineup item.
+  event?: { name: string; guideCategory: boolean };
 };
 
 export type FlexGuideItem = {

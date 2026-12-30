@@ -5,6 +5,8 @@ import {
   RerunWeightingControl,
 } from '@/components/slot_scheduler/CycleFeatureControls.tsx';
 import { RebuildEachCycleControl } from '@/components/slot_scheduler/RebuildEachCycleControl.tsx';
+import { ScheduleEventsControl } from '@/components/slot_scheduler/ScheduleEventsControl.tsx';
+import { SeasonalProgrammingControl } from '@/components/slot_scheduler/SeasonalProgrammingControl.tsx';
 import { TimeSlotFormProvider } from '@/components/slot_scheduler/TimeSlotFormProvider.tsx';
 import { TimeSlotTable } from '@/components/slot_scheduler/TimeSlotTable.tsx';
 import {
@@ -172,6 +174,7 @@ export default function TimeSlotEditorPage() {
   });
   const { dropdownOpts: programOptions } = useSlotProgramOptions();
   const slots = useWatch({ control, name: 'slots' });
+  const seasonal = useWatch({ control, name: 'seasonal' });
   const unavailableSlotCount = unavailableCustomShowSlotIndexes(
     slots,
     programOptions,
@@ -565,6 +568,29 @@ export default function TimeSlotEditorPage() {
                 <RerunWeightingControl
                   value={field.value}
                   onChange={field.onChange}
+                />
+              )}
+            />
+            <Controller
+              control={control}
+              name="seasonal"
+              render={({ field }) => (
+                <SeasonalProgrammingControl
+                  value={field.value}
+                  onChange={field.onChange}
+                  rebuildEachCycle={rebuildEachCycle.value}
+                />
+              )}
+            />
+            <Controller
+              control={control}
+              name="events"
+              render={({ field }) => (
+                <ScheduleEventsControl
+                  value={field.value}
+                  onChange={field.onChange}
+                  seasonal={seasonal}
+                  rebuildEachCycle={rebuildEachCycle.value}
                 />
               )}
             />

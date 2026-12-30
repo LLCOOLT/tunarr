@@ -92,6 +92,8 @@ import type {
 import type { PremiereTracker } from './premieres.ts';
 import { PremiereProgramIterator } from './premieres.ts';
 import type { PassWeighting } from './rerunWeighting.ts';
+import type { SeasonalTracker } from './seasonalProgramming.ts';
+import { SeasonalProgramIterator } from './seasonalProgramming.ts';
 import { StaticProgramIterator } from './StaticProgramIterator.ts';
 import { WeightedFillerProgramIterator } from './WeightedFillerProgramIterator.ts';
 import { WeightedShuffleProgramIterator } from './WeightedShuffleProgramIterator.ts';
@@ -101,7 +103,7 @@ const logger = LoggerFactory.child({
   category: 'scheduling',
 });
 
-type ProgramMapping = {
+export type ProgramMapping = {
   content: Record<ContentSlotId, SlotSchedulerProgram[]>;
   custom: Record<`custom-show.${string}`, SlotSchedulerProgram[]>;
   filler: Record<`filler.${string}`, SlotSchedulerProgram[]>;
@@ -604,7 +606,56 @@ export type SlotIteratorOptions = {
   weighting?: PassWeighting;
   // Premieres for show and smart-collection slots, on cycle builds only.
   premieres?: PremiereTracker;
+  // Seasonal programming for show, smart-collection and custom-show slots,
+  // on cycle builds only.
+  seasonal?: SeasonalTracker;
 };
+
+/**
+ * What seasonal programming needs to wrap a slot's iterator: the slot's
+ * pool, how to mint a pick from it, and whether the slot plays in order.
+ * Undefined for slots without a content pool.
+ */
+export function seasonalSlotSetup(
+  slot: BaseSlot,
+  programBySlotType: ProgramMapping,
+) {
+  switch (slot.type) {
+    case 'show':
+    case 'smart-collection': {
+      const pool = slotContentPool(slot, programBySlotType) ?? [];
+      return {
+        pool,
+        ordered: slot.order !== 'shuffle',
+        mint: (program: SlotSchedulerProgram): CondensedChannelProgram => ({
+          type: 'content',
+          duration: program.duration,
+          id: program.uuid,
+        }),
+      };
+    }
+    case 'custom-show': {
+      const pool =
+        programBySlotType.custom[customShowSlotId(slot.customShowId)] ?? [];
+      const indexById = createIndexByIdMap(pool, slot.customShowId);
+      return {
+        pool,
+        ordered: slot.order !== 'shuffle',
+        mint: (program: SlotSchedulerProgram): CondensedChannelProgram => ({
+          type: 'custom',
+          customShowId: slot.customShowId,
+          duration: program.duration,
+          id: program.uuid,
+          index: indexById[program.uuid] ?? 0,
+        }),
+      };
+    }
+    case 'filler':
+    case 'flex':
+    case 'redirect':
+      return;
+  }
+}
 
 export function createSlotIterators(
   slots: BaseSlot[],
@@ -629,6 +680,19 @@ export function createSlotIterators(
       resumeFrom.iterators[key],
       options.weighting,
     );
+    const seasonal = options.seasonal
+      ? seasonalSlotSetup(slot, programBySlotType)
+      : undefined;
+    if (options.seasonal && seasonal) {
+      iterator = new SeasonalProgramIterator(
+        iterator,
+        key,
+        seasonal.pool,
+        options.seasonal,
+        seasonal.mint,
+        seasonal.ordered,
+      );
+    }
     const pool = options.premieres
       ? slotContentPool(slot, programBySlotType)
       : undefined;

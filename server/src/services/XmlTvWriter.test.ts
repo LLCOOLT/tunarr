@@ -386,7 +386,10 @@ describe('XmlTvWriter', () => {
   describe('serialized program order', () => {
     function serializeProgram(
       program: ProgramWithRelationsOrm,
-      opts: { isPremiere?: boolean } = {},
+      opts: {
+        isPremiere?: boolean;
+        event?: { name: string; guideCategory: boolean };
+      } = {},
     ) {
       const writer = new XmlTvWriter(inMemorySettingsDB(), globalOptions());
       const xml = writeXmltv(
@@ -399,6 +402,7 @@ describe('XmlTvWriter', () => {
                   type: 'program',
                   program,
                   ...(opts.isPremiere ? { isPremiere: true } : {}),
+                  ...(opts.event ? { event: opts.event } : {}),
                 },
                 title: program.title,
                 start: Date.parse('2026-09-22T00:00:00Z'),
@@ -566,6 +570,31 @@ describe('XmlTvWriter', () => {
         'title',
         'previously-shown',
       ]);
+    });
+
+    test("writes a schedule event's name as a category when asked", () => {
+      const program = makeProgram({
+        title: 'Movie',
+        type: 'movie',
+        sourceType: 'local',
+        duration: 0,
+        artwork: [],
+      });
+
+      const marked = serializeProgram(program, {
+        event: { name: 'Saturday Movie Night', guideCategory: true },
+      });
+      expect(marked.children.map((node) => node.tagName)).toEqual([
+        'title',
+        'category',
+        'previously-shown',
+      ]);
+      expect(marked.xml).toContain('Saturday Movie Night');
+
+      const unmarked = serializeProgram(program, {
+        event: { name: 'Saturday Movie Night', guideCategory: false },
+      });
+      expect(unmarked.xml).not.toContain('Saturday Movie Night');
     });
 
     test('marks flex programmes as previously shown', () => {
