@@ -34,6 +34,7 @@ import { BlueprintsApiController } from './blueprintsApi.ts';
 import { channelsApi } from './channelsApi.js';
 import { CreditsApiController } from './creditsApi.ts';
 import { customShowsApiV2 } from './customShowsApi.js';
+import { GuideMirrorApiController } from './guideMirrorApi.ts';
 import { debugApi } from './debugApi.js';
 import { embyApiRouter } from './embyApi.ts';
 import { EtvNextApiController } from './etvApi.ts';
@@ -102,7 +103,8 @@ export const apiRouter: RouterPluginAsyncCallback = async (fastify) => {
     .register(container.get(CreditsApiController).mount)
     .register(container.get(ProgramGroupingApiController).mount)
     .register(container.get(AutoChannelApiController).mount)
-    .register(container.get(BlueprintsApiController).mount);
+    .register(container.get(BlueprintsApiController).mount)
+    .register(container.get(GuideMirrorApiController).mount);
 
   if (isDev || getBooleanEnvVar(TUNARR_ENV_VARS.MOUNT_DEBUG_ENDPOINTS, false)) {
     await fastify.register(debugApi);

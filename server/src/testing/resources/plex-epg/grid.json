@@ -1,0 +1,36 @@
+{
+  "MediaContainer": {
+    "offset": 0,
+    "totalSize": 3,
+    "identifier": "tv.plex.provider.epg",
+    "size": 3,
+    "Metadata": [
+      {
+        "guid": "plex://episode/5d9c0874ffd9ef001e99607e",
+        "type": "episode",
+        "title": "Days Gone Bye",
+        "grandparentTitle": "The Walking Dead",
+        "grandparentType": "show",
+        "parentIndex": 1,
+        "index": 1,
+        "year": 2010,
+        "originallyAvailableAt": "2010-10-31T00:00:00Z",
+        "duration": 3600000,
+        "Genre": [{ "tag": "Drama", "slug": "drama" }, { "tag": "Horror" }],
+        "Media": [
+          { "beginsAt": 1798682400, "endsAt": 1798684200, "premiere": false, "origin": "livetv" },
+          { "beginsAt": 1798684200, "endsAt": 1798686000, "premiere": false }
+        ]
+      },
+      {
+        "guid": "plex://movie/5d776825880197001ec90f0b",
+        "type": "movie",
+        "title": "Heat",
+        "year": 1995,
+        "Genre": [{ "tag": "Action" }],
+        "Media": [{ "beginsAt": 1798686000, "endsAt": 1798696800, "premiere": true }]
+      },
+      { "type": "episode", "Media": [{ "beginsAt": 1, "endsAt": 2 }] }
+    ]
+  }
+}

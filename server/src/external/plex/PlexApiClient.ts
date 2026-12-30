@@ -123,6 +123,11 @@ import { parseReleaseDate, titleToSortTitle } from '../../util/programs.ts';
 import type { ApiClientOptions } from '../BaseApiClient.js';
 import { QueryError, type QueryResult } from '../BaseApiClient.js';
 import { MediaSourceApiClient } from '../MediaSourceApiClient.ts';
+import {
+  PlexCloudEpgProvider,
+  PlexEpgProviderBaseUrl,
+  PlexEpgProviderVersion,
+} from './PlexEpg.ts';
 import { PlexRequestRedacter } from './PlexRequestRedacter.ts';
 
 const PlexHeaders = {
@@ -1199,6 +1204,32 @@ export class PlexApiClient extends MediaSourceApiClient<PlexTypes> {
   async getUser() {
     return this.doTypeCheckedGet('/api/v2/user', PlexUserSchema, {
       baseURL: 'https://clients.plex.tv',
+    });
+  }
+
+  // Plex guide data for a postal code (EXPERIMENTAL, unverified). The
+  // responses are parsed by external/plex/PlexEpg.ts, which fails soft.
+  getEpgLineups(country: string, postalCode: string) {
+    return this.doTypeCheckedGet(
+      `/livetv/epg/countries/${encodeURIComponent(country)}/${PlexCloudEpgProvider}/lineups`,
+      z.unknown(),
+      { params: { postalCode } },
+    );
+  }
+
+  getEpgLineupChannels(lineupId: string) {
+    return this.doTypeCheckedGet('/livetv/epg/channels', z.unknown(), {
+      params: { lineup: lineupId },
+    });
+  }
+
+  // One day (YYYY-MM-DD) of a channel's airings, from Plex's EPG provider.
+  // The token travels in the client's X-Plex-Token header, never the URL.
+  getEpgGrid(channelGridKey: string, date: string) {
+    return this.doTypeCheckedGet('/grid', z.unknown(), {
+      baseURL: PlexEpgProviderBaseUrl,
+      params: { channelGridKey, date },
+      headers: { 'X-Plex-Provider-Version': PlexEpgProviderVersion },
     });
   }
 

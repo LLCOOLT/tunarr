@@ -5,7 +5,10 @@ import {
 import { globalOptions } from '@/globals.js';
 import type { ChannelLineupLock } from '@/services/ChannelLineupLock.js';
 import { GlobalScheduler } from '@/services/Scheduler.js';
-import { SlotCycleBoundaryService } from '@/services/scheduling/SlotCycleBoundaryService.js';
+import {
+  sanitizeProgrammingRequest,
+  SlotProgrammingSaver,
+} from '@/services/scheduling/SlotProgrammingSaver.js';
 import { validateSlotGroups } from '@/services/scheduling/slotGroupValidator.js';
 import type { UpdateXmlTvTaskRequest } from '@/tasks/UpdateXmlTvTask.js';
 import { UpdateXmlTvTask } from '@/tasks/UpdateXmlTvTask.js';
@@ -626,90 +629,17 @@ export const channelsApi: RouterPluginAsyncCallback = async (fastify) => {
       // The schedule-time-slots / schedule-slots preview endpoints validate
       // slot groups, but this save path persisted whatever schedule it was
       // given verbatim. Run the same validation here and persist the
-      // sanitized slots (linkMode stripped from slots without an
-      // iterationGroup) so an invalid or unsanitized group can't be saved
+      // sanitized slots so an invalid or unsanitized group can't be saved
       // and then regenerated badly by RegenerateChannelLineupCommand.
-      let programmingRequest = req.body;
-      if (req.body.type === 'time') {
-        const strictSchedule = StrictTimeSlotScheduleSchema.safeParse(
-          req.body.schedule,
-        );
-        if (!strictSchedule.success) {
-          return res
-            .status(400)
-            .send(
-              strictSchedule.error.issues
-                .map((issue) => issue.message)
-                .join('; '),
-            );
-        }
-        const groupValidation = validateSlotGroups(req.body.schedule.slots, {
-          scheduleType: 'time',
-        });
-        if (!groupValidation.valid) {
-          return res.status(400).send(groupValidation.errors.join('; '));
-        }
-        programmingRequest = {
-          ...req.body,
-          schedule: {
-            ...req.body.schedule,
-            slots: groupValidation.sanitizedSlots,
-          },
-        };
-      } else if (req.body.type === 'random') {
-        const strictSchedule = StrictRandomSlotScheduleSchema.safeParse(
-          req.body.schedule,
-        );
-        if (!strictSchedule.success) {
-          return res
-            .status(400)
-            .send(
-              strictSchedule.error.issues
-                .map((issue) => issue.message)
-                .join('; '),
-            );
-        }
-        const groupValidation = validateSlotGroups(req.body.schedule.slots, {
-          scheduleType: 'random',
-        });
-        if (!groupValidation.valid) {
-          return res.status(400).send(groupValidation.errors.join('; '));
-        }
-        programmingRequest = {
-          ...req.body,
-          schedule: {
-            ...req.body.schedule,
-            slots: groupValidation.sanitizedSlots,
-          },
-        };
+      const sanitized = sanitizeProgrammingRequest(req.body);
+      if (!sanitized.valid) {
+        return res.status(400).send(sanitized.message);
       }
 
-      // One lock across the save and the first cycle build, so nothing reads
-      // or rewrites the lineup between the two writes.
       const updateResult = await Result.attemptAsync(() =>
         container
-          .get<ChannelLineupLock>(KEYS.ChannelLineupLock)
-          .run(req.params.id, async () => {
-            const saved = await req.serverCtx.channelDB.updateLineup(
-              req.params.id,
-              programmingRequest,
-            );
-
-            if (!saved?.rebuildEachCycle) {
-              return saved;
-            }
-
-            // What the save wrote is a single pass of the schedule. Replace
-            // it with the channel's first cycles, which also moves its start
-            // time to the start of the cycle.
-            await container
-              .get<SlotCycleBoundaryService>(SlotCycleBoundaryService)
-              .initializeChannel(req.params.id);
-
-            // Those programs cover only the replaced pass, and the cycles can
-            // air programs outside it, so the response reloads the lineup.
-            return { ...saved, materializedPrograms: undefined };
-          }),
+          .get<SlotProgrammingSaver>(SlotProgrammingSaver)
+          .save(req.params.id, sanitized.request),
       );
       if (updateResult.isFailure()) {
         const badRequest = findBadRequestError(updateResult.error);

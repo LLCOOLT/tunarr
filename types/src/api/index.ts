@@ -46,6 +46,7 @@ export * from './AutoChannel.js';
 export * from './Blueprint.js';
 export * from './CommonSlots.js';
 export * from './CycleFeatures.js';
+export * from './GuideMirror.js';
 export * from './RandomSlots.js';
 export * from './Scheduling.js';
 export * from './TimeSlots.js';
