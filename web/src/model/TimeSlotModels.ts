@@ -78,4 +78,6 @@ export type TimeSlotForm = {
   type: 'time';
   premieres?: TimeSlotSchedule['premieres'];
   rerunWeighting?: TimeSlotSchedule['rerunWeighting'];
+  seasonal?: TimeSlotSchedule['seasonal'];
+  events?: TimeSlotSchedule['events'];
 };

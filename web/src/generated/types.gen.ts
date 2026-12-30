@@ -4053,6 +4053,112 @@ export type GetApiChannelsByIdProgrammingResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         } | {
             type: 'random';
             flexPreference: 'distribute' | 'end';
@@ -4293,6 +4399,112 @@ export type GetApiChannelsByIdProgrammingResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         dynamicContentConfig?: {
             contentSources: Array<{
@@ -4602,6 +4814,112 @@ export type PostApiChannelsByIdProgrammingData = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength?: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare?: number;
+                holdBackOutOfSeason?: boolean;
+                holidays?: Array<{
+                    id: string;
+                    name?: string;
+                    enabled?: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order?: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'new_episodes';
+                lookbackDays?: number;
+                unwatchedOnly?: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         seed?: Array<number>;
         discardCount?: number;
@@ -4849,6 +5167,112 @@ export type PostApiChannelsByIdProgrammingData = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength?: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare?: number;
+                holdBackOutOfSeason?: boolean;
+                holidays?: Array<{
+                    id: string;
+                    name?: string;
+                    enabled?: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order?: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'new_episodes';
+                lookbackDays?: number;
+                unwatchedOnly?: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         seed?: Array<number>;
         discardCount?: number;
@@ -5182,6 +5606,112 @@ export type PostApiChannelsByIdProgrammingResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         } | {
             type: 'random';
             flexPreference: 'distribute' | 'end';
@@ -5422,6 +5952,112 @@ export type PostApiChannelsByIdProgrammingResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         dynamicContentConfig?: {
             contentSources: Array<{
@@ -5866,6 +6502,112 @@ export type GetApiChannelsByIdScheduleResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         } | {
             type: 'random';
             flexPreference: 'distribute' | 'end';
@@ -6244,6 +6986,112 @@ export type GetApiChannelsByIdScheduleResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         rebuildEachCycle?: boolean;
     };
@@ -6338,6 +7186,7 @@ export type GetApiChannelsAllLineupsResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             type: 'custom';
             duration: number;
@@ -6359,6 +7208,7 @@ export type GetApiChannelsAllLineupsResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             type: 'redirect';
             duration: number;
@@ -6371,6 +7221,7 @@ export type GetApiChannelsAllLineupsResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             type: 'flex';
             duration: number;
@@ -6388,6 +7239,7 @@ export type GetApiChannelsAllLineupsResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
             title: string;
         }>;
     }>;
@@ -6452,6 +7304,7 @@ export type GetApiChannelsByIdLineupResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             type: 'custom';
             duration: number;
@@ -6473,6 +7326,7 @@ export type GetApiChannelsByIdLineupResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             type: 'redirect';
             duration: number;
@@ -6485,6 +7339,7 @@ export type GetApiChannelsByIdLineupResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             type: 'flex';
             duration: number;
@@ -6502,6 +7357,7 @@ export type GetApiChannelsByIdLineupResponses = {
             isPaused: boolean;
             timeRemaining?: number;
             isPremiere?: boolean;
+            eventName?: string;
             title: string;
         }>;
     };
@@ -6551,6 +7407,7 @@ export type GetApiChannelsByIdNowPlayingResponses = {
         isPaused: boolean;
         timeRemaining?: number;
         isPremiere?: boolean;
+        eventName?: string;
     } | {
         type: 'custom';
         duration: number;
@@ -6572,6 +7429,7 @@ export type GetApiChannelsByIdNowPlayingResponses = {
         isPaused: boolean;
         timeRemaining?: number;
         isPremiere?: boolean;
+        eventName?: string;
     } | {
         type: 'redirect';
         duration: number;
@@ -6584,6 +7442,7 @@ export type GetApiChannelsByIdNowPlayingResponses = {
         isPaused: boolean;
         timeRemaining?: number;
         isPremiere?: boolean;
+        eventName?: string;
     } | {
         type: 'flex';
         duration: number;
@@ -6601,6 +7460,7 @@ export type GetApiChannelsByIdNowPlayingResponses = {
         isPaused: boolean;
         timeRemaining?: number;
         isPremiere?: boolean;
+        eventName?: string;
         title: string;
     };
 };
@@ -6910,6 +7770,112 @@ export type PostApiChannelsByChannelIdScheduleTimeSlotsData = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength?: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare?: number;
+                holdBackOutOfSeason?: boolean;
+                holidays?: Array<{
+                    id: string;
+                    name?: string;
+                    enabled?: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order?: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'new_episodes';
+                lookbackDays?: number;
+                unwatchedOnly?: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
     };
     path: {
@@ -7238,6 +8204,112 @@ export type PostApiChannelsByChannelIdScheduleSlotsData = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength?: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare?: number;
+                holdBackOutOfSeason?: boolean;
+                holidays?: Array<{
+                    id: string;
+                    name?: string;
+                    enabled?: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order?: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'new_episodes';
+                lookbackDays?: number;
+                unwatchedOnly?: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled?: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment?: 'on_time' | 'finish_current';
+                guideCategory?: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
     };
     path: {
@@ -7371,6 +8443,7 @@ export type GetApiChannelsByIdNativePlaybackResponses = {
                 externalKey: string;
             };
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             itemStartedAtMs: number;
             remainingMs: number;
@@ -7402,6 +8475,7 @@ export type GetApiChannelsByIdNativePlaybackResponses = {
                 externalKey: string;
             };
             isPremiere?: boolean;
+            eventName?: string;
         } | {
             itemStartedAtMs: number;
             remainingMs: number;
@@ -11122,6 +12196,7 @@ export type GetApiGuideChannelsResponses = {
                 isPaused: boolean;
                 timeRemaining?: number;
                 isPremiere?: boolean;
+                eventName?: string;
             } | {
                 type: 'custom';
                 duration: number;
@@ -11143,6 +12218,7 @@ export type GetApiGuideChannelsResponses = {
                 isPaused: boolean;
                 timeRemaining?: number;
                 isPremiere?: boolean;
+                eventName?: string;
             } | {
                 type: 'redirect';
                 duration: number;
@@ -11155,6 +12231,7 @@ export type GetApiGuideChannelsResponses = {
                 isPaused: boolean;
                 timeRemaining?: number;
                 isPremiere?: boolean;
+                eventName?: string;
             } | {
                 type: 'flex';
                 duration: number;
@@ -11172,6 +12249,7 @@ export type GetApiGuideChannelsResponses = {
                 isPaused: boolean;
                 timeRemaining?: number;
                 isPremiere?: boolean;
+                eventName?: string;
                 title: string;
             }>;
         };
@@ -15556,6 +16634,112 @@ export type GetApiAutoChannelsPresetsResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         } | {
             type: 'random';
             flexPreference: 'distribute' | 'end';
@@ -15626,6 +16810,112 @@ export type GetApiAutoChannelsPresetsResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         dynamicRequirements?: boolean;
         minBlocks?: number;
@@ -16046,6 +17336,112 @@ export type GetBlueprintsResponses = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare: number;
+                    holdBackOutOfSeason: boolean;
+                    holidays: Array<{
+                        id: string;
+                        name?: string;
+                        enabled: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays: number;
+                    unwatchedOnly: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             } | {
                 type: 'random';
                 flexPreference: 'distribute' | 'end';
@@ -16116,6 +17512,112 @@ export type GetBlueprintsResponses = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare: number;
+                    holdBackOutOfSeason: boolean;
+                    holidays: Array<{
+                        id: string;
+                        name?: string;
+                        enabled: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays: number;
+                    unwatchedOnly: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             };
             /**
              * Rebuild the schedule each cycle where the server supports it; ignored otherwise
@@ -16257,6 +17759,112 @@ export type PreviewBlueprintData = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength?: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare?: number;
+                    holdBackOutOfSeason?: boolean;
+                    holidays?: Array<{
+                        id: string;
+                        name?: string;
+                        enabled?: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order?: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays?: number;
+                    unwatchedOnly?: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             } | {
                 type: 'random';
                 flexPreference: 'distribute' | 'end';
@@ -16327,6 +17935,112 @@ export type PreviewBlueprintData = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength?: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare?: number;
+                    holdBackOutOfSeason?: boolean;
+                    holidays?: Array<{
+                        id: string;
+                        name?: string;
+                        enabled?: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order?: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays?: number;
+                    unwatchedOnly?: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             };
             /**
              * Rebuild the schedule each cycle where the server supports it; ignored otherwise
@@ -16517,6 +18231,112 @@ export type CreateChannelFromBlueprintData = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength?: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare?: number;
+                    holdBackOutOfSeason?: boolean;
+                    holidays?: Array<{
+                        id: string;
+                        name?: string;
+                        enabled?: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order?: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays?: number;
+                    unwatchedOnly?: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             } | {
                 type: 'random';
                 flexPreference: 'distribute' | 'end';
@@ -16587,6 +18407,112 @@ export type CreateChannelFromBlueprintData = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength?: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare?: number;
+                    holdBackOutOfSeason?: boolean;
+                    holidays?: Array<{
+                        id: string;
+                        name?: string;
+                        enabled?: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order?: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays?: number;
+                    unwatchedOnly?: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled?: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment?: 'on_time' | 'finish_current';
+                    guideCategory?: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             };
             /**
              * Rebuild the schedule each cycle where the server supports it; ignored otherwise
@@ -16901,6 +18827,112 @@ export type ImportBlueprintResponses = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare: number;
+                    holdBackOutOfSeason: boolean;
+                    holidays: Array<{
+                        id: string;
+                        name?: string;
+                        enabled: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays: number;
+                    unwatchedOnly: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             } | {
                 type: 'random';
                 flexPreference: 'distribute' | 'end';
@@ -16971,6 +19003,112 @@ export type ImportBlueprintResponses = {
                     mode: 'off' | 'least_recent' | 'unwatched';
                     strength: number;
                 };
+                seasonal?: {
+                    enabled: boolean;
+                    inSeasonShare: number;
+                    holdBackOutOfSeason: boolean;
+                    holidays: Array<{
+                        id: string;
+                        name?: string;
+                        enabled: boolean;
+                        window?: {
+                            start: {
+                                month: number;
+                                day: number;
+                            };
+                            end: {
+                                month: number;
+                                day: number;
+                            };
+                        };
+                        keywords?: Array<string>;
+                    }>;
+                };
+                events?: Array<{
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'marathon';
+                    showId: string;
+                    seasonNumber?: number;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'block';
+                    source: {
+                        type: 'show';
+                        showId: string;
+                    } | {
+                        type: 'smart-collection';
+                        smartCollectionId: string;
+                    } | {
+                        type: 'custom-show';
+                        customShowId: string;
+                    };
+                    order: 'ordered' | 'shuffle';
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'new_episodes';
+                    lookbackDays: number;
+                    unwatchedOnly: boolean;
+                } | {
+                    id: string;
+                    name: string;
+                    enabled: boolean;
+                    recurrence: {
+                        type: 'once';
+                        startMs: number;
+                        endMs: number;
+                    } | {
+                        type: 'weekly';
+                        daysOfWeek: Array<number>;
+                        startTimeOfDayMs: number;
+                        durationMs: number;
+                    };
+                    alignment: 'on_time' | 'finish_current';
+                    guideCategory: boolean;
+                    kind: 'holiday';
+                    holidayId: string;
+                }>;
             };
             /**
              * Rebuild the schedule each cycle where the server supports it; ignored otherwise
@@ -17134,6 +19272,112 @@ export type ExportBlueprintResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         } | {
             type: 'random';
             flexPreference: 'distribute' | 'end';
@@ -17204,6 +19448,112 @@ export type ExportBlueprintResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         /**
          * Rebuild the schedule each cycle where the server supports it; ignored otherwise
@@ -17403,6 +19753,112 @@ export type GetChannelBlueprintResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         } | {
             type: 'random';
             flexPreference: 'distribute' | 'end';
@@ -17473,6 +19929,112 @@ export type GetChannelBlueprintResponses = {
                 mode: 'off' | 'least_recent' | 'unwatched';
                 strength: number;
             };
+            seasonal?: {
+                enabled: boolean;
+                inSeasonShare: number;
+                holdBackOutOfSeason: boolean;
+                holidays: Array<{
+                    id: string;
+                    name?: string;
+                    enabled: boolean;
+                    window?: {
+                        start: {
+                            month: number;
+                            day: number;
+                        };
+                        end: {
+                            month: number;
+                            day: number;
+                        };
+                    };
+                    keywords?: Array<string>;
+                }>;
+            };
+            events?: Array<{
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'marathon';
+                showId: string;
+                seasonNumber?: number;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'block';
+                source: {
+                    type: 'show';
+                    showId: string;
+                } | {
+                    type: 'smart-collection';
+                    smartCollectionId: string;
+                } | {
+                    type: 'custom-show';
+                    customShowId: string;
+                };
+                order: 'ordered' | 'shuffle';
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'new_episodes';
+                lookbackDays: number;
+                unwatchedOnly: boolean;
+            } | {
+                id: string;
+                name: string;
+                enabled: boolean;
+                recurrence: {
+                    type: 'once';
+                    startMs: number;
+                    endMs: number;
+                } | {
+                    type: 'weekly';
+                    daysOfWeek: Array<number>;
+                    startTimeOfDayMs: number;
+                    durationMs: number;
+                };
+                alignment: 'on_time' | 'finish_current';
+                guideCategory: boolean;
+                kind: 'holiday';
+                holidayId: string;
+            }>;
         };
         /**
          * Rebuild the schedule each cycle where the server supports it; ignored otherwise

@@ -3,6 +3,8 @@ import {
   RerunWeightingControl,
 } from '@/components/slot_scheduler/CycleFeatureControls.tsx';
 import { RebuildEachCycleControl } from '@/components/slot_scheduler/RebuildEachCycleControl.tsx';
+import { ScheduleEventsControl } from '@/components/slot_scheduler/ScheduleEventsControl.tsx';
+import { SeasonalProgrammingControl } from '@/components/slot_scheduler/SeasonalProgrammingControl.tsx';
 import { RandomSlotFormProvider } from '@/components/slot_scheduler/RandomSlotFormProvider.tsx';
 import { RandomSlotSettingsForm } from '@/components/slot_scheduler/RandomSlotSettingsForm';
 import { RandomSlotTable } from '@/components/slot_scheduler/RandomSlotTable.tsx';
@@ -139,6 +141,7 @@ export default function RandomSlotEditorPage() {
     },
   });
   const slots = useWatch({ control, name: 'slots' });
+  const seasonal = useWatch({ control, name: 'seasonal' });
   const unavailableSlotCount = unavailableCustomShowSlotIndexes(
     slots,
     programOptions,
@@ -303,6 +306,29 @@ export default function RandomSlotEditorPage() {
                   <RerunWeightingControl
                     value={field.value}
                     onChange={field.onChange}
+                  />
+                )}
+              />
+              <Controller
+                control={control}
+                name="seasonal"
+                render={({ field }) => (
+                  <SeasonalProgrammingControl
+                    value={field.value}
+                    onChange={field.onChange}
+                    rebuildEachCycle={rebuildEachCycle.value}
+                  />
+                )}
+              />
+              <Controller
+                control={control}
+                name="events"
+                render={({ field }) => (
+                  <ScheduleEventsControl
+                    value={field.value}
+                    onChange={field.onChange}
+                    seasonal={seasonal}
+                    rebuildEachCycle={rebuildEachCycle.value}
                   />
                 )}
               />

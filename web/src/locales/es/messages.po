@@ -166,6 +166,11 @@ msgstr ""
 msgid "{0} filler list(s)"
 msgstr ""
 
+#. placeholder {0}: minutes / 60
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "{0} h"
+msgstr ""
+
 #. placeholder {0}: prettifySnakeCaseString(programType)
 #: src/components/programs/ProgramDetailsDialog.tsx
 msgid "{0} Info"
@@ -307,6 +312,10 @@ msgstr ""
 msgid "{minutes, plural, one {# minute} other {# minutes}}"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "{minutes} min"
+msgstr ""
+
 #: src/components/channels/ChannelsDeleteDialog.tsx
 msgid "{more, plural, one {and # more} other {and # more}}"
 msgstr ""
@@ -318,6 +327,11 @@ msgstr ""
 
 #: src/components/guide/TvGuide.tsx
 msgid "{remainingTime} left"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "{start} to {end}"
 msgstr ""
 
 #: src/pages/channels/ChannelsPage.tsx
@@ -430,6 +444,10 @@ msgstr ""
 msgid "A playlist is an ordered list of videos that channels schedule as if they were episodes of one TV show."
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "A program airing when the event starts plays to its end, and the event's last program may run past its end."
+msgstr ""
+
 #: src/components/settings/media_source/LocalMediaEditDialog.tsx
 msgid "A root path to scan for media. Local sources can search many different paths."
 msgstr ""
@@ -528,6 +546,10 @@ msgstr ""
 msgid "Add condition"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Add event"
+msgstr ""
+
 #: src/components/search/SearchGroupNode.tsx
 msgid "Add field"
 msgstr ""
@@ -547,6 +569,10 @@ msgstr ""
 #: src/components/profiles/condition/ConditionGroupEditor.tsx
 #: src/components/search/SearchGroupNode.tsx
 msgid "Add group"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Add holiday"
 msgstr ""
 
 #: src/components/channel_config/ChannelSubtitlePreferencesTable.tsx
@@ -620,6 +646,10 @@ msgstr ""
 msgid "Added {0} {1, plural, one {assignment} other {assignments}}, updated {2}."
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Added within the last (days)"
+msgstr ""
+
 #: src/components/channel_config/AddProgrammingButton.tsx
 msgid "Adds a channel redirect. During this period of time, the channel will redirect to another channel."
 msgstr ""
@@ -682,6 +712,14 @@ msgstr ""
 
 #: src/components/programming_controls/AddBreaksModal.tsx
 msgid "after every program"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "After the current program finishes"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Airs the newest episodes added to the shows this schedule plays, shows with the newest episodes first. When there are none, or they run out, the regular schedule plays."
 msgstr ""
 
 #: src/components/programs/Albums.tsx
@@ -818,6 +856,10 @@ msgstr ""
 msgid "Are you sure you want to delete Smart Collection \"{0}\"?"
 msgstr ""
 
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Around a holiday, slots air their own holiday episodes and movies more often, on top of their normal rotation. The rest of the year, holiday programs are held back, so a Christmas episode does not air in July. Holiday programs are found by keywords in their titles, summaries, labels, collections and genres."
+msgstr ""
+
 #: src/components/channels/ChannelPrograms.tsx
 msgid "Artists"
 msgstr ""
@@ -855,6 +897,10 @@ msgstr ""
 #: src/components/fillers/FillerListsView.tsx
 #: src/components/fillers/FillerListsView.tsx
 msgid "Assign to Channels"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "At 25%, every fourth airing of a slot that has holiday programs is one of them while the holiday is in season."
 msgstr ""
 
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
@@ -1033,6 +1079,7 @@ msgid "Bitrate cannot be changed when copying input audio"
 msgstr ""
 
 #: src/components/programming_controls/AddRerunBlockModal.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 msgid "Block"
 msgstr ""
 
@@ -1163,6 +1210,8 @@ msgstr ""
 #: src/components/slot_scheduler/EditRandomSlotDialogContent.tsx
 #: src/components/slot_scheduler/EditTimeSlotDialogContent.tsx
 #: src/components/slot_scheduler/RandomSlotsWeightAdjustDialog.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 #: src/components/slot_scheduler/SlotLinkingControl.tsx
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
 #: src/components/smart_collections/CreateSmartCollectionDialog.tsx
@@ -1398,6 +1447,10 @@ msgstr ""
 msgid "Comfortable"
 msgstr ""
 
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Comma-separated words or phrases matched as whole words in titles, summaries, labels, collections and genres."
+msgstr ""
+
 #: src/components/slot_scheduler/RandomSlotsWeightAdjustDialog.tsx
 msgid "Commit"
 msgstr ""
@@ -1488,6 +1541,11 @@ msgstr ""
 
 #: src/components/profiles/condition/types.ts
 msgid "contains"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Content"
 msgstr ""
 
 #: src/components/slot_scheduler/SlotLinkingControl.tsx
@@ -1646,6 +1704,10 @@ msgstr ""
 msgid "Creates a new collection"
 msgstr ""
 
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Custom holiday"
+msgstr ""
+
 #: src/components/guide/TvGuide.tsx
 msgid "Custom Program"
 msgstr ""
@@ -1722,7 +1784,12 @@ msgstr ""
 #: src/components/channel_config/ChannelProgrammingConfig.tsx
 #: src/components/slot_scheduler/EditTimeSlotDialogContent.tsx
 #: src/components/slot_scheduler/EditTimeSlotDialogContent.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 msgid "Day"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Days"
 msgstr ""
 
 #: src/components/slot_scheduler/RandomSlotSettingsForm.tsx
@@ -1801,12 +1868,17 @@ msgstr ""
 
 #. placeholder {0}: blueprint.name
 #. placeholder {0}: collection.name
-#. placeholder {0}: filler.name
+#. placeholder {0}: event.name
 #: src/components/blueprints/BlueprintCard.tsx
 #: src/components/custom-shows/CustomShowCard.tsx
 #: src/components/fillers/FillerListCard.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 #: src/components/smart_collections/SmartCollectionCard.tsx
 msgid "Delete {0}"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Delete {name}"
 msgstr ""
 
 #: src/components/channels/ChannelOptionsMenu.tsx
@@ -2099,8 +2171,17 @@ msgid "Edit"
 msgstr ""
 
 #. placeholder {0}: collection.name
+#. placeholder {0}: event.name
+#. placeholder {0}: value.builtin.name
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 #: src/components/smart_collections/SmartCollectionCard.tsx
 msgid "Edit {0}"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Edit {name}"
 msgstr ""
 
 #: src/components/channels/ChannelOptionsMenu.tsx
@@ -2275,6 +2356,10 @@ msgstr ""
 msgid "End Time"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Ends"
+msgstr ""
+
 #: src/pages/channels/TimeSlotEditorPage.tsx
 msgid "Ensures programs have a nice-looking start time, it will add Flex time to fill the gaps."
 msgstr ""
@@ -2437,9 +2522,25 @@ msgstr ""
 msgid "Escape Hatches"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Event"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Events"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Events take over the schedule for a while: a marathon of one show, a weekly block such as a movie night, a night of new episodes, or a holiday marathon. The regular schedule plays around them, and shows they interrupt continue where they left off. The guide marks their airings."
+msgstr ""
+
 #: src/components/settings/general/BackupForm.tsx
 #: src/components/settings/general/LogRollForm.tsx
 msgid "Every"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Every {days} at {time}, {length}"
 msgstr ""
 
 #: src/components/profiles/StreamSelectionProfilesTable.tsx
@@ -2482,6 +2583,10 @@ msgstr ""
 
 #: src/components/profiles/StreamSelectionPreviewPanel.tsx
 msgid "external"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Extra keywords"
 msgstr ""
 
 #: src/components/channel_config/WatermarkTimingFields.tsx
@@ -2819,6 +2924,10 @@ msgstr ""
 msgid "Frequency"
 msgstr ""
 
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "From"
+msgstr ""
+
 #: src/components/channel_config/ChannelPropertiesEditor.tsx
 #: src/components/settings/ffmpeg/TranscodeConfigSettingsForm.tsx
 #: src/components/shell/useShellNav.tsx
@@ -2937,6 +3046,23 @@ msgstr ""
 msgid "HLS not supported in this browser!"
 msgstr ""
 
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Hold holiday programs back out of season"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Holiday"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Holiday marathon"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Holidays"
+msgstr ""
+
 #: src/pages/channels/TimeSlotEditorPage.tsx
 msgid "How far past its boundary can a slot's content extend? 'One extra item' allows exactly one more program that crosses the boundary."
 msgstr ""
@@ -3027,8 +3153,16 @@ msgstr ""
 msgid "Imported “{0}”"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "In order"
+msgstr ""
+
 #: src/components/programming_controls/AddBlockShuffleModal.tsx
 msgid "In Order"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "In-season share of airings"
 msgstr ""
 
 #: src/components/slot_scheduler/ShowSearchSlotProgrammingForm.tsx
@@ -3112,12 +3246,18 @@ msgid "Jellyfin"
 msgstr ""
 
 #: src/components/search/SearchInput.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 #: src/components/smart_collections/CreateSmartCollectionDialog.tsx
 msgid "Keywords"
 msgstr ""
 
 #: src/components/search/SearchInput.tsx
 msgid "Keywords perform full text search across all (or configured) fields"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Kind"
 msgstr ""
 
 #: src/components/profiles/StreamSelectionRuleEditor.tsx
@@ -3170,6 +3310,14 @@ msgstr ""
 
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
 msgid "Leave blank to use the channel's icon."
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Leave empty to run every season, in episode order."
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Length (minutes)"
 msgstr ""
 
 #: src/pages/welcome/WelcomePage.tsx
@@ -3369,6 +3517,10 @@ msgstr ""
 msgid "Manually add an access token from your Jellyfin server"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Marathon"
+msgstr ""
+
 #: src/components/profiles/condition/ConditionGroupEditor.tsx
 #: src/pages/system/TroubleshootPage.tsx
 msgid "Match"
@@ -3527,6 +3679,7 @@ msgid "Modify Programming"
 msgstr ""
 
 #: src/components/channel_config/ChannelProgrammingConfig.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 msgid "Month"
 msgstr ""
 
@@ -3624,6 +3777,8 @@ msgstr ""
 #: src/components/settings/media_source/JelllyfinServerEditDialog.tsx
 #: src/components/settings/media_source/LocalMediaEditDialog.tsx
 #: src/components/settings/media_source/PlexServerEditDialog.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 #: src/components/smart_collections/CreateSmartCollectionDialog.tsx
 #: src/components/smart_collections/EditSmartCollectionDialog.tsx
 #: src/components/smart_collections/SmartCollectionsView.tsx
@@ -3672,6 +3827,10 @@ msgstr ""
 
 #: src/components/settings/media_source/EmbyServerEditDialog.tsx
 msgid "New Emby Media Source"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "New episode night"
 msgstr ""
 
 #: src/pages/library/NewFillerPage.tsx
@@ -3919,6 +4078,10 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "On time"
+msgstr ""
+
 #: src/components/channel_config/ChannelPropertiesEditor.tsx
 #: src/components/channels/ChannelCard.tsx
 #: src/components/channels/ChannelsView.tsx
@@ -3932,6 +4095,18 @@ msgstr ""
 #: src/pages/channels/ChannelsPage.tsx
 #~ msgid "On-Demand?"
 #~ msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Once"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Only airs on days of the holiday, with this schedule's programs about it."
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Only episodes not yet watched in Plex"
+msgstr ""
 
 #: src/pages/ErrorPage.tsx
 msgid "Oops!"
@@ -3984,6 +4159,8 @@ msgstr ""
 
 #: src/components/slot_scheduler/RandomSlotTable.tsx
 #: src/components/slot_scheduler/RandomSlotTable.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 #: src/components/slot_scheduler/SlotOrderFormControl.tsx
 #: src/components/slot_scheduler/SlotOrderFormControl.tsx
 #: src/components/slot_scheduler/TimeSlotTable.tsx
@@ -4134,6 +4311,8 @@ msgstr ""
 #: src/components/custom-shows/EditCustomShowForm.tsx
 #: src/components/shell/CommandPaletteContainer.tsx
 #: src/components/slot_scheduler/CustomShowSlotProgrammingForm.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
 #: src/hooks/useProgramTitleFormatter.ts
@@ -4610,6 +4789,7 @@ msgid "Repeatedly fades the watermark in and out while a program plays."
 msgstr ""
 
 #: src/components/programming_controls/AddRerunBlockModal.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 msgid "Repeats"
 msgstr ""
 
@@ -4804,6 +4984,8 @@ msgstr ""
 #: src/components/settings/general/GeneralSettingsForm.tsx
 #: src/components/slot_scheduler/EditRandomSlotDialogContent.tsx
 #: src/components/slot_scheduler/EditTimeSlotDialogContent.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
 #: src/components/smart_collections/CreateSmartCollectionDialog.tsx
 #: src/components/smart_collections/EditSmartCollectionDialog.tsx
@@ -4933,6 +5115,14 @@ msgstr ""
 #~ msgid "Search…"
 #~ msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Season"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Seasonal programming"
+msgstr ""
+
 #: src/components/programs/Seasons.tsx
 msgid "Seasons"
 msgstr ""
@@ -5054,6 +5244,8 @@ msgid "Settings Saved!"
 msgstr ""
 
 #: src/components/programming_controls/ShuffleProgrammingModal.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 #: src/components/slot_scheduler/ShowSearchSlotProgrammingForm.tsx
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
 #: src/components/slot_scheduler/SlotSchedulerCyclicShuffleDialog.tsx
@@ -5083,6 +5275,10 @@ msgstr ""
 
 #: src/pages/guide/GuidePage.tsx
 msgid "Show Stealth"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Show the event's name as a guide category"
 msgstr ""
 
 #: src/components/profiles/condition/types.ts
@@ -5117,6 +5313,10 @@ msgstr ""
 msgid "Show/Hide search"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Shown in the guide, e.g. \"Saturday Movie Night\"."
+msgstr ""
+
 #: src/components/channels/ChannelPrograms.tsx
 #: src/hooks/programming_controls/useSlotProgramOptions.ts
 msgid "Shows"
@@ -5137,6 +5337,7 @@ msgstr ""
 #: src/components/programming_controls/AddBlockShuffleModal.tsx
 #: src/components/programming_controls/AddReplicateModal.tsx
 #: src/components/programming_controls/ShuffleProgrammingModal.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 msgid "Shuffle"
 msgstr ""
 
@@ -5187,9 +5388,11 @@ msgid "Slots Editor..."
 msgstr ""
 
 #: src/components/shell/CommandPaletteContainer.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 msgid "Smart collection"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 #: src/components/slot_scheduler/SmartCollectionSlotProgrammingForm.tsx
 msgid "Smart Collection"
 msgstr ""
@@ -5299,6 +5502,8 @@ msgid "Specials"
 msgstr ""
 
 #: src/components/programming_controls/AddRerunBlockModal.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 msgid "Start"
 msgstr ""
 
@@ -5315,6 +5520,14 @@ msgstr ""
 #: src/components/programming_controls/AddBlockShuffleModal.tsx
 #: src/components/programming_controls/AddBlockShuffleModal.tsx
 msgid "Starting Episode"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Starts"
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Starts at"
 msgstr ""
 
 #: src/components/channels/ChannelsView.tsx
@@ -5595,6 +5808,10 @@ msgstr ""
 msgid "The ErsatzTV next backend ignores some of these settings"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "The event must end after it starts."
+msgstr ""
+
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
 msgid "The image will be rendered at its actual size without any scaling applied."
 msgstr ""
@@ -5619,6 +5836,10 @@ msgstr ""
 msgid "The rules, program, or channel changed since this test ran. Run it again."
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "The schedule before the event only plays programs that end in time and fills the gap. The event only plays programs that end by its end."
+msgstr ""
+
 #: src/components/LanguagePreferencesList.tsx
 #~ msgid "The selected languages will be considered in order they are selected."
 #~ msgstr ""
@@ -5637,6 +5858,14 @@ msgstr ""
 
 #: src/components/channel_config/WatermarkTimingFields.tsx
 msgid "The watermark fades in, stays for this many minutes, then hides for the same length. Set to 0 to keep it on screen without fading."
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "The week before Easter Sunday"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "The week of the 4th Thursday of November"
 msgstr ""
 
 #: src/components/settings/general/WebSettings.tsx
@@ -5876,6 +6105,10 @@ msgstr ""
 msgid "Title filter is required"
 msgstr ""
 
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "To"
+msgstr ""
+
 #: src/components/programming_controls/AddRestrictHoursModal.tsx
 msgid "TO"
 msgstr ""
@@ -6065,8 +6298,16 @@ msgstr ""
 msgid "Tuner Count"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "Turn on Rebuild each cycle to use events."
+msgstr ""
+
 #: src/components/slot_scheduler/CycleFeatureControls.tsx
 msgid "Turn on Rebuild each cycle to use premieres."
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Turn on Rebuild each cycle to use seasonal programming."
 msgstr ""
 
 #: src/components/programming_controls/AddBlockShuffleModal.tsx
@@ -6147,6 +6388,10 @@ msgstr ""
 #. placeholder {0}: blueprint.name
 #: src/components/blueprints/BlueprintCard.tsx
 msgid "Use the {0} blueprint"
+msgstr ""
+
+#: src/components/slot_scheduler/SeasonalProgrammingControl.tsx
+msgid "Use the default dates"
 msgstr ""
 
 #: src/components/channel_config/ChannelTranscodingConfig.tsx
@@ -6308,6 +6553,7 @@ msgstr ""
 msgid "Week"
 msgstr ""
 
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
 #: src/pages/channels/TimeSlotEditorPage.tsx
 msgid "Weekly"
 msgstr ""
@@ -6344,6 +6590,10 @@ msgstr ""
 
 #: src/pages/system/TroubleshootPage.tsx
 msgid "What the ErsatzTV next worker recorded the last few times this channel failed to play an item. Attach it to a bug report."
+msgstr ""
+
+#: src/components/slot_scheduler/ScheduleEventsControl.tsx
+msgid "When"
 msgstr ""
 
 #: src/components/slot_scheduler/CycleFeatureControls.tsx
